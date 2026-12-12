@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="台中好屋出租站，精選台中租屋資訊，陪你找到理想的家。">
+<title>台中好屋出租站｜精選台中好房</title>
+<style>
+:root{--cream:#f7f2eb;--paper:#fffdf9;--sand:#e9ddcf;--tan:#b18a68;--brown:#71543d;--ink:#40372f;--muted:#8b7c6e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.08em;color:var(--brown)}.brand small{display:block;font-size:10px;letter-spacing:.2em;color:var(--muted);font-weight:500}
+nav{display:flex;align-items:center;gap:26px;font-size:14px;color:#66584b}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:12px 22px;background:var(--brown);color:white;font-weight:700;cursor:pointer}
+.btn.line{background:#2da65a}.hero{min-height:390px;border-radius:24px;overflow:hidden;background:linear-gradient(90deg,rgba(247,242,235,.97),rgba(247,242,235,.76) 48%,rgba(247,242,235,.08)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:clamp(28px,6vw,76px);margin-bottom:0}
+.hero-copy{max-width:510px}.eyebrow{color:var(--tan);font-weight:700;letter-spacing:.18em;font-size:12px}.hero h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(34px,5vw,58px);line-height:1.25;margin:14px 0;color:#59432f}.hero p{color:#756555;margin-bottom:24px}
+.search{position:relative;margin:-28px auto 48px;width:min(980px,90%);background:var(--paper);border:1px solid var(--sand);border-radius:18px;padding:14px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;box-shadow:0 12px 35px #71543d14}
+select,input{min-width:0;border:1px solid #e8dfd5;background:#fff;border-radius:10px;padding:13px;color:var(--ink);font:inherit}
+section{padding:12px 0 48px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.section-head h2{font-family:Georgia,"Noto Serif TC",serif;font-size:27px;margin:0;color:var(--brown)}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--paper);border:1px solid #eee5dc;border-radius:16px;overflow:hidden;box-shadow:0 8px 25px #71543d0b}.photo{height:205px;background:linear-gradient(135deg,#e5d8c9,#c7ad93);display:grid;place-items:center;color:#fff;font-size:14px;letter-spacing:.08em}.photo img{width:100%;height:100%;object-fit:cover}.card-body{padding:17px}.tag{display:inline-block;background:#f1e6d9;color:#896747;border-radius:99px;padding:4px 10px;font-size:11px}.card h3{font-size:18px;margin:10px 0 4px}.price{font-size:22px;font-weight:800;color:#9a6843}.price small{font-size:12px;font-weight:500;color:var(--muted)}.meta{font-size:13px;color:var(--muted);margin-top:8px}
+.notice{padding:14px 16px;border-radius:12px;background:#f2e9df;color:#796653;font-size:13px;margin:20px 0 0}
+.about{background:#eee4d9;border-radius:20px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.about h2{font-family:Georgia,"Noto Serif TC",serif;color:var(--brown);font-size:26px;margin:0 0 8px}.about p{color:#796b5e;margin:0}
+footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
+.mobile-menu{display:none}
+@media(max-width:720px){header{height:68px}.brand{font-size:19px}nav a:not(.btn){display:none}nav .btn{padding:9px 13px;font-size:12px}.hero{min-height:360px;background-position:58% center;padding:28px}.hero h1{font-size:37px}.search{grid-template-columns:1fr 1fr;margin-top:-18px}.search .btn{grid-column:1/-1}.cards{grid-template-columns:1fr}.photo{height:220px}.about{grid-template-columns:1fr;padding:24px}.section-head h2{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="#">台中好屋出租站<small>TAICHUNG RENTAL · FIND YOUR HOME</small></a>
+  <nav><a href="#home">首頁</a><a href="#listings">找房專區</a><a href="#about">關於我們</a><a class="btn line" href="https://lin.ee/p6nuWFY" target="_blank" rel="noopener">LINE 詢問</a></nav>
+</header>
+<main id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">TAICHUNG RENTAL · 台中租屋</div>
+      <h1>在台中，找到<br>真正適合你的家。</h1>
+      <p>精選台中租屋資訊，陪你找到理想生活。</p>
+      <a class="btn" href="#listings">探索出租好房　→</a>
+    </div>
+  </div>
+  <div class="search" aria-label="租屋搜尋">
+    <select id="district"><option value="">選擇行政區</option><option>西屯區</option><option>南屯區</option><option>北屯區</option><option>西區</option><option>南區</option><option>北區</option><option>其他區域</option></select>
+    <select id="kind"><option value="">選擇房型</option><option>套房</option><option>一房</option><option>兩房</option><option>三房</option></select>
+    <select id="budget"><option value="">租金不限</option><option value="15000">每月 15,000 元以下</option><option value="25000">每月 25,000 元以下</option><option value="35000">每月 35,000 元以下</option><option value="50000">每月 50,000 元以下</option></select>
+    <button class="btn" id="searchBtn">搜尋好房</button>
+  </div>
+  <section id="listings">
+    <div class="section-head"><div><h2>精選出租物件</h2><p>Curated homes in Taichung</p></div></div>
+    <div class="cards" id="cards">
+      <article class="card" data-district="西屯區" data-kind="兩房" data-price="25000"><div class="photo">物件照片上架後顯示</div><div class="card-body"><span class="tag">精選物件</span><h3>西屯區・精緻兩房</h3><div class="price">租金待更新 <small>/ 月</small></div><div class="meta">兩房｜詳細坪數與設備請洽詢</div></div></article>
+      <article class="card" data-district="南屯區" data-kind="三房" data-price="35000"><div class="photo">物件照片上架後顯示</div><div class="card-body"><span class="tag">優質生活</span><h3>南屯區・舒適家庭宅</h3><div class="price">租金待更新 <small>/ 月</small></div><div class="meta">三房｜詳細坪數與設備請洽詢</div></div></article>
+      <article class="card" data-district="北屯區" data-kind="套房" data-price="15000"><div class="photo">物件照片上架後顯示</div><div class="card-body"><span class="tag">近期上架</span><h3>北屯區・質感套房</h3><div class="price">租金待更新 <small>/ 月</small></div><div class="meta">套房｜詳細坪數與設備請洽詢</div></div></article>
+    </div>
+    <div class="notice">目前為網站版型展示，卡片內容是示意資料，並非實際出租物件。正式上架前會接上你的房屋管理資料。</div>
+  </section>
+  <section id="about"><div class="about"><div><h2>用心替你找好房</h2><p>從地點、格局到生活需求，讓找房過程更簡單。歡迎透過 LINE 詢問物件資訊與預約看屋。</p></div><div><a class="btn line" href="https://lin.ee/p6nuWFY" target="_blank" rel="noopener">加入 LINE 好友・立即詢問 →</a></div></div></section>
+</main>
+<footer>© 台中好屋出租站 Taichung Rental. All rights reserved.</footer>
+</div>
+<script>
+document.getElementById('searchBtn').addEventListener('click',()=>{
+ const d=document.getElementById('district').value,k=document.getElementById('kind').value,b=Number(document.getElementById('budget').value||0);
+ let shown=0;
+ document.querySelectorAll('#cards .card').forEach(card=>{
+  const ok=(!d||card.dataset.district===d)&&(!k||card.dataset.kind===k)&&(!b||Number(card.dataset.price)<=b);
+  card.hidden=!ok;if(ok)shown++;
+ });
+ if(!shown) alert('目前沒有符合條件的示意物件，正式上架後即可搜尋。');
+});
+</script>
+</body>
+</html>
