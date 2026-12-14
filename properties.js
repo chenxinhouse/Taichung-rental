@@ -133,11 +133,17 @@
     document.body.classList.remove("lightbox-open");
   }
 
-  grid.addEventListener("click", event => {
-    const img = event.target.closest("[data-photo-open]");
-    if (!img) return;
-    openLightbox(img.dataset.photoOpen, Number(img.dataset.photoIndex || 0));
-  });
+   // 直接為每張房屋照片綁定放大功能
+  function bindPhotoClick() {
+    grid.querySelectorAll("[data-photo-open]").forEach(img => {
+      img.addEventListener("click", () => {
+        openLightbox(
+          img.dataset.photoOpen,
+          Number(img.dataset.photoIndex || 0)
+        );
+      });
+    });
+  }
 
   lightbox.querySelector(".lightbox-close")
     .addEventListener("click", closeLightbox);
@@ -203,6 +209,7 @@
     $("district").innerHTML = '<option value="">全部行政區</option>' + districts.map(d=>`<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
     if (!notice.textContent.startsWith("房屋已載入")) notice.textContent = allProperties.length ? "" : "目前資料庫沒有 status = published 的房屋。";
     render();
+        }).join("");
   }
 
   ["district","roomType","maxRent","keyword","sort"].forEach(id => $(id).addEventListener(id==="keyword"||id==="maxRent"?"input":"change",render));
