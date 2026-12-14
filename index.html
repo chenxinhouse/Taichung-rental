@@ -112,10 +112,15 @@ footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
 </main>
 <footer>© 台中好屋出租站 Taichung Rental. All rights reserved.</footer>
 </div>
-  <div class="home-photo-lightbox" id="homePhotoLightbox">
+  
+<div class="home-photo-lightbox" id="homePhotoLightbox">
   <button type="button" id="closeHomePhoto" aria-label="關閉">×</button>
+  <button type="button" id="prevHomePhoto" aria-label="上一張">‹</button>
   <img id="homePhotoLarge" src="" alt="放大的房屋照片">
+  <button type="button" id="nextHomePhoto" aria-label="下一張">›</button>
+  <div id="homePhotoCount">1 / 5</div>
 </div>
+
 <script>
 document.getElementById('searchBtn').addEventListener('click',()=>{
  const d=document.getElementById('district').value,k=document.getElementById('kind').value,b=Number(document.getElementById('budget').value||0);
