@@ -72,6 +72,7 @@
         </div>
       </article>`;
     }).join("");
+    bindPhotoClick();
     grid.querySelectorAll("[data-prev],[data-next]").forEach(btn => btn.addEventListener("click", () => {
       const id = btn.dataset.prev || btn.dataset.next;
       const photos = photosByProperty[id] || [];
@@ -81,6 +82,7 @@
       current = btn.dataset.next ? (current+1)%photos.length : (current-1+photos.length)%photos.length;
       wrap.dataset.index = current;
       wrap.querySelector(".photo-content").innerHTML = renderPhoto(allProperties.find(p=>p.id===id), current);
+      bindPhotoClick();
       wrap.querySelector(".photo-count").textContent = `${current+1} / ${photos.length}`;
     }));
   }
