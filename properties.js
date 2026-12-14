@@ -21,7 +21,13 @@
     if (!photos.length) return '<div class="photo-placeholder">尚未提供照片</div>';
     const photo = photos[index % photos.length];
     const url = publicPhotoUrl(photo.storage_path);
-    return `<img src="${escapeHtml(url)}" alt="${escapeHtml(property.title)} 房屋照片" loading="lazy">`;
+    return `<img
+  src="${escapeHtml(url)}"
+  alt="${escapeHtml(property.title)} 房屋照片"
+  data-photo-open="${escapeHtml(property.id)}"
+  data-photo-index="${index}"
+  loading="lazy"
+>`;
   }
 
   function render() {
@@ -78,6 +84,90 @@
       wrap.querySelector(".photo-count").textContent = `${current+1} / ${photos.length}`;
     }));
   }
+
+  // 全螢幕照片放大檢視
+  let lightboxPropertyId = null;
+  let lightboxIndex = 0;
+
+  const lightbox = document.createElement("div");
+  lightbox.className = "photo-lightbox";
+  lightbox.innerHTML = `
+    <button class="lightbox-close" type="button" aria-label="關閉">×</button>
+    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="上一張">‹</button>
+    <div class="lightbox-stage">
+      <img class="lightbox-image" alt="房屋照片放大檢視">
+    </div>
+    <button class="lightbox-arrow lightbox-next" type="button" aria-label="下一張">›</button>
+    <div class="lightbox-caption"></div>
+    <div class="lightbox-count"></div>
+    <div class="lightbox-help">可使用左右方向鍵切換照片，按 ESC 關閉</div>
+  `;
+  document.body.appendChild(lightbox);
+
+  function showLightboxPhoto() {
+    const property = allProperties.find(p => p.id === lightboxPropertyId);
+    const photos = photosByProperty[lightboxPropertyId] || [];
+    if (!property || !photos.length) return;
+
+    lightboxIndex = (lightboxIndex + photos.length) % photos.length;
+    const photo = photos[lightboxIndex];
+
+    lightbox.querySelector(".lightbox-image").src =
+      publicPhotoUrl(photo.storage_path);
+    lightbox.querySelector(".lightbox-caption").textContent =
+      property.title || "房屋照片";
+    lightbox.querySelector(".lightbox-count").textContent =
+      `${lightboxIndex + 1} / ${photos.length}`;
+  }
+
+  function openLightbox(propertyId, index) {
+    lightboxPropertyId = propertyId;
+    lightboxIndex = index;
+    showLightboxPhoto();
+    lightbox.classList.add("is-open");
+    document.body.classList.add("lightbox-open");
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("is-open");
+    document.body.classList.remove("lightbox-open");
+  }
+
+  grid.addEventListener("click", event => {
+    const img = event.target.closest("[data-photo-open]");
+    if (!img) return;
+    openLightbox(img.dataset.photoOpen, Number(img.dataset.photoIndex || 0));
+  });
+
+  lightbox.querySelector(".lightbox-close")
+    .addEventListener("click", closeLightbox);
+
+  lightbox.querySelector(".lightbox-prev").addEventListener("click", () => {
+    lightboxIndex--;
+    showLightboxPhoto();
+  });
+
+  lightbox.querySelector(".lightbox-next").addEventListener("click", () => {
+    lightboxIndex++;
+    showLightboxPhoto();
+  });
+
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (!lightbox.classList.contains("is-open")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowLeft") {
+      lightboxIndex--;
+      showLightboxPhoto();
+    }
+    if (event.key === "ArrowRight") {
+      lightboxIndex++;
+      showLightboxPhoto();
+    }
+  });
 
   async function load() {
     if (!window.supabase?.createClient) {
