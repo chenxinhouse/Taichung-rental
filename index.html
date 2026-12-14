@@ -24,38 +24,58 @@ section{padding:12px 0 48px}.section-head{display:flex;align-items:end;justify-c
 footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
 .mobile-menu{display:none}
 @media(max-width:720px){header{height:68px}.brand{font-size:19px}nav a:not(.btn){display:none}nav .btn{padding:9px 13px;font-size:12px}.hero{min-height:360px;background-position:58% center;padding:28px}.hero h1{font-size:37px}.search{grid-template-columns:1fr 1fr;margin-top:-18px}.search .btn{grid-column:1/-1}.cards{grid-template-columns:1fr}.photo{height:220px}.about{grid-template-columns:1fr;padding:24px}.section-head h2{font-size:23px}}
-/* 照片點擊放大 */
+
+/* 照片全螢幕瀏覽 */
 .home-photo-lightbox {
   display: none;
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(0, 0, 0, 0.94);
   align-items: center;
   justify-content: center;
   padding: 20px;
 }
-
 .home-photo-lightbox.is-open {
   display: flex;
 }
-
 .home-photo-lightbox img {
-  max-width: 95%;
-  max-height: 90vh;
+  max-width: 88%;
+  max-height: 88vh;
   object-fit: contain;
 }
-
 .home-photo-lightbox button {
   position: absolute;
-  top: 20px;
-  right: 24px;
   color: white;
-  background: transparent;
+  background: rgba(255,255,255,.15);
   border: 0;
-  font-size: 36px;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 28px;
   cursor: pointer;
 }
+#closeHomePhoto {
+  top: 20px;
+  right: 24px;
+}
+#prevHomePhoto {
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#nextHomePhoto {
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+#homePhotoCount {
+  position: absolute;
+  bottom: 22px;
+  color: white;
+  font-size: 15px;
+}
+
 </style>
 </head>
 <body>
