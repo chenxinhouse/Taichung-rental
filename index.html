@@ -24,6 +24,38 @@ section{padding:12px 0 48px}.section-head{display:flex;align-items:end;justify-c
 footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
 .mobile-menu{display:none}
 @media(max-width:720px){header{height:68px}.brand{font-size:19px}nav a:not(.btn){display:none}nav .btn{padding:9px 13px;font-size:12px}.hero{min-height:360px;background-position:58% center;padding:28px}.hero h1{font-size:37px}.search{grid-template-columns:1fr 1fr;margin-top:-18px}.search .btn{grid-column:1/-1}.cards{grid-template-columns:1fr}.photo{height:220px}.about{grid-template-columns:1fr;padding:24px}.section-head h2{font-size:23px}}
+/* 照片點擊放大 */
+.home-photo-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.home-photo-lightbox.is-open {
+  display: flex;
+}
+
+.home-photo-lightbox img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+.home-photo-lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  color: white;
+  background: transparent;
+  border: 0;
+  font-size: 36px;
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -60,6 +92,10 @@ footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
 </main>
 <footer>© 台中好屋出租站 Taichung Rental. All rights reserved.</footer>
 </div>
+  <div class="home-photo-lightbox" id="homePhotoLightbox">
+  <button type="button" id="closeHomePhoto" aria-label="關閉">×</button>
+  <img id="homePhotoLarge" src="" alt="放大的房屋照片">
+</div>
 <script>
 document.getElementById('searchBtn').addEventListener('click',()=>{
  const d=document.getElementById('district').value,k=document.getElementById('kind').value,b=Number(document.getElementById('budget').value||0);
@@ -69,6 +105,36 @@ document.getElementById('searchBtn').addEventListener('click',()=>{
   card.hidden=!ok;if(ok)shown++;
  });
  if(!shown) alert('目前沒有符合條件的示意物件，正式上架後即可搜尋。');
+});
+const homeLightbox = document.getElementById("homePhotoLightbox");
+const homeLargePhoto = document.getElementById("homePhotoLarge");
+
+document.querySelectorAll(".photo img").forEach(photo => {
+  photo.style.cursor = "zoom-in";
+
+  photo.addEventListener("click", () => {
+    homeLargePhoto.src = photo.src;
+    homeLightbox.classList.add("is-open");
+  });
+});
+
+document.getElementById("closeHomePhoto").addEventListener("click", () => {
+  homeLightbox.classList.remove("is-open");
+  homeLargePhoto.src = "";
+});
+
+homeLightbox.addEventListener("click", event => {
+  if (event.target === homeLightbox) {
+    homeLightbox.classList.remove("is-open");
+    homeLargePhoto.src = "";
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    homeLightbox.classList.remove("is-open");
+    homeLargePhoto.src = "";
+  }
 });
 </script>
 </body>
