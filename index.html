@@ -131,36 +131,77 @@ document.getElementById('searchBtn').addEventListener('click',()=>{
  });
  if(!shown) alert('目前沒有符合條件的示意物件，正式上架後即可搜尋。');
 });
+
 const homeLightbox = document.getElementById("homePhotoLightbox");
 const homeLargePhoto = document.getElementById("homePhotoLarge");
+const homePhotoCount = document.getElementById("homePhotoCount");
 
-document.querySelectorAll(".photo img").forEach(photo => {
+const homePhotos = Array.from(
+  document.querySelectorAll("#cards .card:first-child .photo img")
+);
+
+let currentPhotoIndex = 0;
+let touchStartX = 0;
+
+function showHomePhoto(index) {
+  if (!homePhotos.length) return;
+
+  currentPhotoIndex =
+    (index + homePhotos.length) % homePhotos.length;
+
+  homeLargePhoto.src = homePhotos[currentPhotoIndex].src;
+  homePhotoCount.textContent =
+    `${currentPhotoIndex + 1} / ${homePhotos.length}`;
+}
+
+homePhotos.forEach((photo, index) => {
   photo.style.cursor = "zoom-in";
 
   photo.addEventListener("click", () => {
-    homeLargePhoto.src = photo.src;
+    showHomePhoto(index);
     homeLightbox.classList.add("is-open");
   });
 });
 
-document.getElementById("closeHomePhoto").addEventListener("click", () => {
+document.getElementById("prevHomePhoto").addEventListener("click", () => {
+  showHomePhoto(currentPhotoIndex - 1);
+});
+
+document.getElementById("nextHomePhoto").addEventListener("click", () => {
+  showHomePhoto(currentPhotoIndex + 1);
+});
+
+function closeHomePhoto() {
   homeLightbox.classList.remove("is-open");
   homeLargePhoto.src = "";
-});
+}
+
+document.getElementById("closeHomePhoto").addEventListener("click", closeHomePhoto);
 
 homeLightbox.addEventListener("click", event => {
-  if (event.target === homeLightbox) {
-    homeLightbox.classList.remove("is-open");
-    homeLargePhoto.src = "";
-  }
+  if (event.target === homeLightbox) closeHomePhoto();
 });
 
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape") {
-    homeLightbox.classList.remove("is-open");
-    homeLargePhoto.src = "";
+homeLightbox.addEventListener("touchstart", event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+homeLightbox.addEventListener("touchend", event => {
+  const distance = event.changedTouches[0].screenX - touchStartX;
+
+  if (Math.abs(distance) > 50) {
+    showHomePhoto(currentPhotoIndex + (distance < 0 ? 1 : -1));
   }
+}, { passive: true });
+
+document.addEventListener("keydown", event => {
+  if (!homeLightbox.classList.contains("is-open")) return;
+
+  if (event.key === "Escape") closeHomePhoto();
+  if (event.key === "ArrowLeft") showHomePhoto(currentPhotoIndex - 1);
+  if (event.key === "ArrowRight") showHomePhoto(currentPhotoIndex + 1);
 });
+
 </script>
 </body>
 </html>
