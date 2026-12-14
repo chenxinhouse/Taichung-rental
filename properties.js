@@ -211,6 +211,7 @@
     $("district").innerHTML = '<option value="">全部行政區</option>' + districts.map(d=>`<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
     if (!notice.textContent.startsWith("房屋已載入")) notice.textContent = allProperties.length ? "" : "目前資料庫沒有 status = published 的房屋。";
     render();
+  }
   ["district","roomType","maxRent","keyword","sort"].forEach(id => $(id).addEventListener(id==="keyword"||id==="maxRent"?"input":"change",render));
   $("reset").addEventListener("click",()=>{["district","roomType","maxRent","keyword"].forEach(id=>$(id).value="");$("sort").value="newest";render();});
   load();
