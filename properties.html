@@ -3,151 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="台中好屋出租站，搜尋台中租屋物件，依行政區、租金、房型及設備篩選。">
-  <meta name="theme-color" content="#f7f2eb">
-  <title>找房專區｜台中好屋出租站</title>
+  <title>台中租屋｜房屋列表</title>
   <link rel="stylesheet" href="properties.css">
-  <script src="properties.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script defer src="properties.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="index.html">台中好屋出租站<span>TAICHUNG RENTAL · FIND ㄣYOUR HOME</span></a>
-      <nav class="top-nav" aria-label="主要導覽">
-        <a href="index.html">首頁</a>
-        <a class="active" href="properties.html">找房專區</a>
-        <a href="index.html#about">關於我們</a>
-        <a class="line-link" href="https://lin.ee/p6nuWFY" target="_blank" rel="noopener">LINE 詢問</a>
-      </nav>
-    </div>
+    <a class="brand" href="index.html">台中租屋</a>
+    <nav><a href="index.html">首頁</a><a class="active" href="properties.html">找房子</a></nav>
   </header>
-
-  <main class="page-wrap">
-    <section class="page-heading">
-      <div>
-        <p class="eyebrow">TAICHUNG RENTAL · PROPERTY SEARCH</p>
-        <h1>找到適合你的台中好房</h1>
-        <p class="intro">依照區域、預算、房型與生活需求，快速篩選出租物件。</p>
-      </div>
-      <a class="back-home" href="index.html">← 回首頁</a>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">TAICHUNG RENTAL</p>
+      <h1>找到適合你的房子</h1>
+      <p>房屋資料由 Supabase 即時載入。</p>
     </section>
-
-    <section class="search-panel" aria-label="關鍵字搜尋">
-      <label class="keyword-label" for="keyword">搜尋物件
-        <input id="keyword" type="search" placeholder="輸入行政區、路名、物件名稱或特色">
+    <section class="filters" aria-label="房屋篩選">
+      <label>行政區
+        <select id="district"><option value="">全部行政區</option></select>
       </label>
-      <button id="searchButton" class="primary-button" type="button">搜尋好房</button>
-      <button id="resetButton" class="reset-button" type="button">清除條件</button>
+      <label>房型
+        <select id="roomType">
+          <option value="">全部房型</option>
+          <option>套房</option><option>一房</option><option>兩房</option>
+          <option>三房</option><option>四房以上</option><option>整層住家</option>
+        </select>
+      </label>
+      <label>最高月租（元）
+        <input id="maxRent" type="number" min="0" placeholder="不限">
+      </label>
+      <label class="keyword">關鍵字
+        <input id="keyword" type="search" placeholder="搜尋標題、地址或描述">
+      </label>
+      <button id="reset" class="button secondary" type="button">清除條件</button>
     </section>
-
-    <div class="results-layout">
-      <aside class="filters" aria-label="房屋篩選條件">
-        <div class="filter-heading">
-          <h2>篩選條件</h2>
-          <button id="clearFilters" class="text-button" type="button">全部清除</button>
-        </div>
-
-        <fieldset class="filter-group">
-          <legend>行政區</legend>
-          <select id="district">
-            <option value="">全部行政區</option>
-            <option>中區</option><option>東區</option><option>南區</option><option>西區</option>
-            <option>北區</option><option>西屯區</option><option>南屯區</option><option>北屯區</option>
-            <option>太平區</option><option>大里區</option><option>霧峰區</option><option>烏日區</option>
-            <option>豐原區</option><option>后里區</option><option>石岡區</option><option>東勢區</option>
-            <option>新社區</option><option>潭子區</option><option>大雅區</option><option>神岡區</option>
-            <option>大肚區</option><option>沙鹿區</option><option>龍井區</option><option>梧棲區</option>
-            <option>清水區</option><option>大甲區</option><option>外埔區</option><option>大安區</option>
-            <option>和平區</option>
-          </select>
-        </fieldset>
-
-        <fieldset class="filter-group">
-          <legend>房型</legend>
-          <div class="choice-list">
-            <label><input type="checkbox" name="kind" value="套房"> 套房</label>
-            <label><input type="checkbox" name="kind" value="一房"> 一房</label>
-            <label><input type="checkbox" name="kind" value="兩房"> 兩房</label>
-            <label><input type="checkbox" name="kind" value="三房"> 三房</label>
-            <label><input type="checkbox" name="kind" value="四房以上"> 四房以上</label>
-            <label><input type="checkbox" name="kind" value="整層住家"> 整層住家</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="filter-group">
-          <legend>每月租金（元）</legend>
-          <div class="range-inputs">
-            <label><span class="sr-only">最低租金</span><input id="minRent" type="number" min="0" step="1000" placeholder="最低"></label>
-            <span>至</span>
-            <label><span class="sr-only">最高租金</span><input id="maxRent" type="number" min="0" step="1000" placeholder="最高"></label>
-          </div>
-          <div class="quick-rents">
-            <button type="button" data-max="10000">1萬以下</button>
-            <button type="button" data-max="15000">1.5萬以下</button>
-            <button type="button" data-max="20000">2萬以下</button>
-            <button type="button" data-max="30000">3萬以下</button>
-          </div>
-        </fieldset>
-
-        <fieldset class="filter-group">
-          <legend>寵物</legend>
-          <div class="choice-list">
-            <label><input type="checkbox" name="pet" value="可寵"> 可寵</label>
-            <label><input type="checkbox" name="pet" value="可貓"> 可貓</label>
-            <label><input type="checkbox" name="pet" value="可狗"> 可狗</label>
-            <label><input type="checkbox" name="pet" value="可談"> 可談</label>
-            <label><input type="checkbox" name="pet" value="禁寵"> 禁寵</label>
-          </div>
-        </fieldset>
-
-        <fieldset class="filter-group">
-          <legend>其他條件</legend>
-          <div class="choice-list">
-            <label><input type="checkbox" name="feature" value="可租屋補助"> 可租屋補助</label>
-            <label><input type="checkbox" name="feature" value="可入戶籍"> 可入戶籍</label>
-            <label><input type="checkbox" name="feature" value="電梯"> 電梯</label>
-            <label><input type="checkbox" name="feature" value="陽台"> 陽台</label>
-            <label><input type="checkbox" name="feature" value="可開伙"> 可開伙</label>
-            <label><input type="checkbox" name="feature" value="機車位"> 機車位</label>
-            <label><input type="checkbox" name="feature" value="汽車位"> 汽車位</label>
-            <label><input type="checkbox" name="feature" value="洗衣機"> 洗衣機</label>
-          </div>
-        </fieldset>
-        <button id="applyFilters" class="primary-button full-button" type="button">套用篩選</button>
-      </aside>
-
-      <section class="listing-area" aria-label="搜尋結果">
-        <div class="result-toolbar">
-          <div>
-            <h2>出租物件</h2>
-            <p id="resultCount" aria-live="polite">載入物件中…</p>
-          </div>
-          <label class="sort-label">排序
-            <select id="sort">
-              <option value="newest">最新上架</option>
-              <option value="rent-asc">租金由低至高</option>
-              <option value="rent-desc">租金由高至低</option>
-            </select>
-          </label>
-        </div>
-
-        <div id="demoNotice" class="demo-notice">
-          目前顯示的是版型測試資料，並非正式出租物件。正式房源將於下一階段接上 Supabase 後由管理後台上架。
-        </div>
-        <div id="propertyGrid" class="property-grid"></div>
-        <div id="emptyState" class="empty-state" hidden>
-          <div class="empty-icon">⌕</div>
-          <h3>沒有找到符合條件的物件</h3>
-          <p>請調整行政區、租金或其他篩選條件，再試一次。</p>
-          <button id="emptyReset" class="primary-button" type="button">清除篩選條件</button>
-        </div>
-      </section>
+    <div class="list-head">
+      <p id="resultCount">正在載入房屋資料…</p>
+      <select id="sort" aria-label="排序">
+        <option value="newest">最新上架</option>
+        <option value="rent-asc">租金由低到高</option>
+        <option value="rent-desc">租金由高到低</option>
+      </select>
     </div>
+    <div id="notice" class="notice" role="status"></div>
+    <section id="propertyGrid" class="property-grid" aria-live="polite"></section>
   </main>
-
-  <footer class="site-footer">
-    <p>© 台中好屋出租站 Taichung Rental. All rights reserved.</p>
-    <a href="https://lin.ee/p6nuWFY" target="_blank" rel="noopener">LINE 詢問</a>
-  </footer>
+  <footer>© Taichung-rental</footer>
 </body>
 </html>
