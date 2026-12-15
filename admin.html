@@ -23,11 +23,66 @@ button{border:0;border-radius:7px;padding:11px 16px;background:#315b4d;color:whi
 .checks input{width:auto}
 .property{padding:13px;border:1px solid #ddd;border-radius:9px;margin:12px 0}
 .small{font-size:13px;color:#68736d}
-.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.photos img{width:125px;height:100px;object-fit:cover;border-radius:7px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px;align-items:start}
+.photo-item{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:9px;border:1px solid #ddd;border-radius:10px;background:#fff}
+.photo-item img{display:block;width:100%;height:130px;object-fit:cover;border-radius:7px}
+.photo-label{font-size:13px;color:#68736d;text-align:center}
+.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.photo-actions button,.photo-delete{width:100%;min-height:44px;margin:0;padding:10px 8px;font-size:15px;touch-action:manipulation}
+.photo-delete{background:#c0392b;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:550px){
+  .grid,.checks{grid-template-columns:1fr}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .photo-item{padding:7px;gap:7px}
+  .photo-item img{height:112px}
+  .photo-actions{grid-template-columns:1fr;gap:6px}
+  .photo-actions button,.photo-delete{min-height:46px;font-size:14px;padding:10px 5px}
+}
 .notice{padding:12px;background:#edf3ef;border-radius:8px;white-space:pre-wrap}
 .hidden{display:none}
 @media(max-width:550px){.grid,.checks{grid-template-columns:1fr}}
+/* 照片操作按鈕：手機與電腦通用 */
+.photo-item {
+  min-width: 0;
+}
+
+.photo-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.photo-actions button,
+.photo-delete {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 6px;
+  font-size: 14px;
+  touch-action: manipulation;
+}
+
+/* 手機版 */
+@media (max-width: 550px) {
+  .photo-item {
+    min-width: 0;
+  }
+
+  .photo-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .photo-actions button,
+  .photo-delete {
+    min-height: 46px;
+    font-size: 14px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -175,32 +230,26 @@ function renderExistingPhotos(propertyId){
   currentPhotos.forEach((photo, index) => {
     const {data:urlData} = db.storage.from('property-photos').getPublicUrl(photo.storage_path);
     const item = document.createElement('div');
-    item.style.display = 'inline-flex';
-    item.style.flexDirection = 'column';
-    item.style.alignItems = 'center';
-    item.style.gap = '5px';
-    item.style.padding = '7px';
-    item.style.border = '1px solid #ddd';
-    item.style.borderRadius = '8px';
+    item.className = 'photo-item';
 
     const img = document.createElement('img');
     img.src = urlData.publicUrl;
-    img.alt = '房屋照片';
-    img.style.width = '125px';
-    img.style.height = '100px';
-    img.style.objectFit = 'cover';
-    img.style.borderRadius = '7px';
+    img.alt = `房屋照片第 ${index + 1} 張`;
+    img.loading = 'lazy';
 
     const label = document.createElement('div');
-    label.className = 'small';
+    label.className = 'photo-label';
     label.textContent = index === 0 ? '第 1 張・封面' : `第 ${index + 1} 張`;
 
     const controls = document.createElement('div');
+    controls.className = 'photo-actions';
+
     const up = document.createElement('button');
     up.type = 'button';
     up.className = 'secondary';
     up.textContent = '上移 ↑';
     up.disabled = index === 0;
+    up.setAttribute('aria-label', `第 ${index + 1} 張照片上移`);
     up.onclick = () => movePhoto(index, -1, propertyId);
 
     const down = document.createElement('button');
@@ -208,12 +257,14 @@ function renderExistingPhotos(propertyId){
     down.className = 'secondary';
     down.textContent = '下移 ↓';
     down.disabled = index === currentPhotos.length - 1;
+    down.setAttribute('aria-label', `第 ${index + 1} 張照片下移`);
     down.onclick = () => movePhoto(index, 1, propertyId);
 
     const del = document.createElement('button');
     del.type = 'button';
+    del.className = 'photo-delete';
     del.textContent = '刪除照片';
-    del.style.background = '#c0392b';
+    del.setAttribute('aria-label', `刪除第 ${index + 1} 張照片`);
     del.onclick = () => deletePhoto(photo, propertyId, del);
 
     controls.append(up, down);
