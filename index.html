@@ -178,15 +178,34 @@ footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
   <div id="homePhotoCount">1 / 5</div>
 </div>
 
-<script>
-document.getElementById('searchBtn').addEventListener('click',()=>{
- const d=document.getElementById('district').value,k=document.getElementById('kind').value,b=Number(document.getElementById('budget').value||0);
- let shown=0;
- document.querySelectorAll('#cards .card').forEach(card=>{
-  const ok=(!d||card.dataset.district===d)&&(!k||card.dataset.kind===k)&&(!b||Number(card.dataset.price)<=b);
-  card.hidden=!ok;if(ok)shown++;
- });
- if(!shown) alert('目前沒有符合條件的示意物件，正式上架後即可搜尋。');
+
+document.getElementById('searchBtn').addEventListener('click', () => {
+  const district = document.getElementById('district').value;
+  const kind = document.getElementById('kind').value;
+  const budget = Number(document.getElementById('budget').value || 0);
+
+  const selectedOptions = Array.from(
+    document.querySelectorAll('.extra-filter:checked')
+  ).map(input => input.value);
+
+  let shown = 0;
+
+  document.querySelectorAll('#cards .card').forEach(card => {
+    const options = JSON.parse(card.dataset.options || '[]');
+
+    const ok =
+      (!district || card.dataset.district === district) &&
+      (!kind || card.dataset.kind === kind) &&
+      (!budget || Number(card.dataset.price) <= budget) &&
+      selectedOptions.every(option => options.includes(option));
+
+    card.hidden = !ok;
+    if (ok) shown++;
+  });
+
+  if (!shown) {
+    alert('目前沒有符合所有篩選條件的房屋。');
+  }
 });
 
 const homeLightbox = document.getElementById("homePhotoLightbox");
@@ -336,9 +355,14 @@ document.addEventListener("keydown", event => {
 
       const card = document.createElement("article");
       card.className = "card";
-      card.dataset.district = house.district || "";
-      card.dataset.kind = getKind(house.room_type);
-      card.dataset.price = Number(house.rent || 0);
+     card.dataset.district = house.district || "";
+card.dataset.kind = getKind(house.room_type);
+card.dataset.price = Number(house.rent || 0);
+
+const petOptions = Array.isArray(house.pet_options) ? house.pet_options : [];
+const features = Array.isArray(house.features) ? house.features : [];
+const allOptions = [...new Set([...petOptions, ...features])];
+card.dataset.options = JSON.stringify(allOptions);
 
       const photoBox = document.createElement("div");
       photoBox.className = "photo";
@@ -388,6 +412,12 @@ document.addEventListener("keydown", event => {
       meta.textContent = house.description || "";
 
       body.append(tag, title, price, meta);
+     const highlights = document.createElement("div");
+highlights.className = "property-highlights";
+highlights.textContent = allOptions.length
+  ? allOptions.join("・")
+  : "尚未設定房屋特色";
+body.appendChild(highlights);
       card.append(photoBox, body);
       cards.appendChild(card);
     });
