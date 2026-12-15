@@ -95,12 +95,69 @@ footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
       <a class="btn" href="#listings">探索出租好房　→</a>
     </div>
   </div>
-  <div class="search" aria-label="租屋搜尋">
-    <select id="district"><option value="">選擇行政區</option><option>西屯區</option><option>南屯區</option><option>北屯區</option><option>西區</option><option>南區</option><option>北區</option><option>其他區域</option></select>
-    <select id="kind"><option value="">選擇房型</option><option>套房</option><option>一房</option><option>兩房</option><option>三房</option></select>
-    <select id="budget"><option value="">租金不限</option><option value="15000">每月 15,000 元以下</option><option value="25000">每月 25,000 元以下</option><option value="35000">每月 35,000 元以下</option><option value="50000">每月 50,000 元以下</option></select>
-    <button class="btn" id="searchBtn">搜尋好房</button>
-  </div>
+ <div class="search" aria-label="租屋搜尋">
+  <select id="district">
+    <option value="">全部行政區</option>
+    <option>西屯區</option>
+    <option>南屯區</option>
+    <option>北屯區</option>
+    <option>北區</option>
+    <option>西區</option>
+    <option>南區</option>
+    <option>東區</option>
+    <option>中區</option>
+    <option>太平區</option>
+    <option>大里區</option>
+    <option>烏日區</option>
+    <option>潭子區</option>
+    <option>豐原區</option>
+    <option>其他區域</option>
+  </select>
+
+  <select id="kind">
+    <option value="">全部房型</option>
+    <option>套房</option>
+    <option>一房</option>
+    <option>兩房</option>
+    <option>三房</option>
+    <option>四房</option>
+    <option>整層住家</option>
+  </select>
+
+  <select id="budget">
+    <option value="">租金不限</option>
+    <option value="15000">每月 15,000 元以下</option>
+    <option value="25000">每月 25,000 元以下</option>
+    <option value="35000">每月 35,000 元以下</option>
+    <option value="50000">每月 50,000 元以下</option>
+  </select>
+
+  <details class="filter-options">
+    <summary>更多條件（可複選）</summary>
+
+    <p>寵物條件</p>
+    <label><input type="checkbox" class="extra-filter" value="可寵"> 可寵</label>
+    <label><input type="checkbox" class="extra-filter" value="可貓"> 可貓</label>
+    <label><input type="checkbox" class="extra-filter" value="可狗"> 可狗</label>
+    <label><input type="checkbox" class="extra-filter" value="禁寵"> 禁寵</label>
+    <label><input type="checkbox" class="extra-filter" value="寵物可談"> 寵物可談</label>
+
+    <p>租屋資格</p>
+    <label><input type="checkbox" class="extra-filter" value="可租補"> 可租補</label>
+    <label><input type="checkbox" class="extra-filter" value="可入戶籍"> 可入戶籍</label>
+
+    <p>設備與生活條件</p>
+    <label><input type="checkbox" class="extra-filter" value="台水台電"> 台水台電</label>
+    <label><input type="checkbox" class="extra-filter" value="有電梯"> 有電梯</label>
+    <label><input type="checkbox" class="extra-filter" value="有汽車位"> 有汽車位</label>
+    <label><input type="checkbox" class="extra-filter" value="有機車位"> 有機車位</label>
+    <label><input type="checkbox" class="extra-filter" value="可開伙"> 可開伙</label>
+    <label><input type="checkbox" class="extra-filter" value="有陽台"> 有陽台</label>
+    <label><input type="checkbox" class="extra-filter" value="多間可選"> 多間可選</label>
+  </details>
+
+  <button class="btn" id="searchBtn">搜尋好房</button>
+</div>
   <section id="listings">
     <div class="section-head"><div><h2>精選出租物件</h2><p>Curated homes in Taichung</p></div></div>
     <div class="cards" id="cards">
