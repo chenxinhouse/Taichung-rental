@@ -165,8 +165,10 @@ async function loadProperties(){
   });
 }
 
+
 async function editProperty(p){
   if(!p)return;
+
   $('propertyId').value = p.id;
   $('title').value = p.title || '';
   $('district').value = p.district || '';
@@ -177,29 +179,41 @@ async function editProperty(p){
   $('address').value = p.address || '';
   $('description').value = p.description || '';
   setFeatures(p.features || []);
-  $('photos').value = '';
-  $('existingPhotos').textContent = '正在讀取原有照片…';
 
-  const {data,error} = await db.from('property_photos')
-    .select('id,storage_path,sort_order')
+  $('photos').value = '';
+  $('existingPhotos').innerHTML = '正在讀取照片…';
+
+  const {data,error} = await db
+    .from('property_photos')
+    .select('id, storage_path, sort_order')
     .eq('property_id',p.id)
     .order('sort_order',{ascending:true});
 
+  if(error){
+    $('existingPhotos').textContent = '照片讀取失敗：' + error.message;
+    return;
+  }
+
   $('existingPhotos').innerHTML = '';
 
-  if(error){
-    $('existingPhotos').textContent = '照片讀取失敗：'+error.message;
-  }else if(!data || !data.length){
-    $('existingPhotos').textContent = '目前沒有照片資料。';
-  }else{
-    data.forEach(photo => {
-      const result = db.storage.from('property-photos')
-        .getPublicUrl(photo.storage_path);
-      const img = document.createElement('img');
-      img.src = result.data.publicUrl;
-      img.alt = '房屋照片';
-      $('existingPhotos').appendChild(img);
-    });
+  for(const photo of (data || [])){
+    const {data:urlData} = db.storage
+      .from('property-photos')
+      .getPublicUrl(photo.storage_path);
+
+    const img = document.createElement('img');
+    img.src = urlData.publicUrl;
+    img.alt = '房屋照片';
+    img.style.width = '125px';
+    img.style.height = '100px';
+    img.style.objectFit = 'cover';
+    img.style.borderRadius = '8px';
+
+    $('existingPhotos').appendChild(img);
+  }
+
+  if(!data || data.length === 0){
+    $('existingPhotos').textContent = '沒有讀取到照片資料';
   }
 
   $('formTitle').textContent = '編輯房屋';
