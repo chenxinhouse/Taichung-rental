@@ -196,21 +196,67 @@ async function editProperty(p){
 
   $('existingPhotos').innerHTML = '';
 
-  for(const photo of (data || [])){
-    const {data:urlData} = db.storage
+ for(const photo of (data || [])){
+  const {data:urlData} = db.storage
+    .from('property-photos')
+    .getPublicUrl(photo.storage_path);
+
+  const item = document.createElement('div');
+  item.style.display = 'inline-flex';
+  item.style.flexDirection = 'column';
+  item.style.gap = '6px';
+  item.style.margin = '5px';
+
+  const img = document.createElement('img');
+  img.src = urlData.publicUrl;
+  img.alt = '房屋照片';
+  img.style.width = '125px';
+  img.style.height = '100px';
+  img.style.objectFit = 'cover';
+  img.style.borderRadius = '8px';
+
+  const del = document.createElement('button');
+  del.textContent = '刪除照片';
+  del.style.background = '#c0392b';
+  del.style.color = 'white';
+  del.style.border = 'none';
+  del.style.padding = '6px';
+  del.style.borderRadius = '5px';
+
+  del.onclick = async () => {
+    if(!confirm('確定刪除這張照片嗎？')) return;
+
+    del.disabled = true;
+
+    const {error:rowError} = await db
+      .from('property_photos')
+      .delete()
+      .eq('id', photo.id)
+      .eq('property_id', p.id);
+
+    if(rowError){
+      alert('刪除失敗：' + rowError.message);
+      del.disabled = false;
+      return;
+    }
+
+    const {error:storageError} = await db.storage
       .from('property-photos')
-      .getPublicUrl(photo.storage_path);
+      .remove([photo.storage_path]);
 
-    const img = document.createElement('img');
-    img.src = urlData.publicUrl;
-    img.alt = '房屋照片';
-    img.style.width = '125px';
-    img.style.height = '100px';
-    img.style.objectFit = 'cover';
-    img.style.borderRadius = '8px';
+    item.remove();
 
-    $('existingPhotos').appendChild(img);
-  }
+    if(storageError){
+      alert('照片資料已刪除，但儲存空間中的檔案未能刪除：' + storageError.message);
+    }else{
+      alert('照片已刪除');
+    }
+  };
+
+  item.appendChild(img);
+  item.appendChild(del);
+  $('existingPhotos').appendChild(item);
+}
 
   if(!data || data.length === 0){
     $('existingPhotos').textContent = '沒有讀取到照片資料';
