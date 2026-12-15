@@ -1,0 +1,348 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台中租屋｜房屋管理後台</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f8;color:#252525;font-family:Arial,"Noto Sans TC",sans-serif}
+header{background:#253b35;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+main{max-width:900px;margin:28px auto;padding:0 16px}
+.panel{background:white;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 2px 12px #0000000b}
+h1{font-size:24px;margin:0 0 18px}
+h2{font-size:19px;margin:0 0 16px}
+label{display:block;font-size:14px;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d7dce0;border-radius:8px;font-size:16px;background:white}
+textarea{min-height:90px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.checks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.checks label{display:flex;align-items:center;gap:8px;margin:4px 0}
+.checks input{width:auto}
+button{border:0;border-radius:8px;padding:11px 16px;background:#315b4d;color:white;font-size:15px;cursor:pointer}
+button.secondary{background:#e8ecea;color:#263b34}
+button.danger{background:#a83d36}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.notice{padding:10px 12px;border-radius:8px;background:#eef3f0;margin:12px 0;white-space:pre-wrap}
+.property{border:1px solid #e1e5e3;padding:14px;border-radius:10px;margin:10px 0}
+.property strong{display:block;margin-bottom:6px}
+.small{color:#66716c;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:600px){.grid,.checks{grid-template-columns:1fr}header{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <strong>台中租屋｜管理後台</strong>
+  <button id="logout" class="secondary hidden">登出</button>
+</header>
+<main>
+  <section id="loginPanel" class="panel">
+    <h1>管理員登入</h1>
+    <label>電子郵件</label>
+    <input id="email" type="email" autocomplete="username">
+    <label>密碼</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <div class="actions"><button id="login">登入管理後台</button></div>
+  </section>
+
+  <section id="adminPanel" class="hidden">
+    <div class="panel">
+      <h1>房屋管理</h1>
+      <div id="notice" class="notice">正在確認管理權限…</div>
+      <button id="newBtn" class="secondary">＋ 新增房屋</button>
+      <div id="propertyList"></div>
+    </div>
+
+    <form id="propertyForm" class="panel hidden">
+      <h2 id="formTitle">新增房屋</h2>
+      <input id="propertyId" type="hidden">
+      <div class="grid">
+        <div><label>房屋標題 *</label><input id="title" required placeholder="例如：精緻三房"></div>
+        <div><label>行政區 *</label><input id="district" required placeholder="例如：西屯區"></div>
+        <div><label>租金（月租） *</label><input id="rent" type="number" min="0" required></div>
+        <div><label>房型</label><input id="roomType" placeholder="例如：三房"></div>
+        <div><label>坪數</label><input id="ping" type="number" min="0" step="0.1"></div>
+        <div><label>樓層</label><input id="floor" placeholder="例如：8"></div>
+      </div>
+      <label>地址</label><input id="address">
+      <label>房屋描述</label><textarea id="description"></textarea>
+
+      <h2 style="margin-top:22px">房屋特色</h2>
+      <div class="checks" id="featureChecks">
+        <label><input type="checkbox" value="可寵">可寵</label>
+        <label><input type="checkbox" value="可貓">可貓</label>
+        <label><input type="checkbox" value="可狗">可狗</label>
+        <label><input type="checkbox" value="禁寵">禁寵</label>
+        <label><input type="checkbox" value="寵物可談">寵物可談</label>
+        <label><input type="checkbox" value="可租補">可租補</label>
+        <label><input type="checkbox" value="可入戶籍">可入戶籍</label>
+        <label><input type="checkbox" value="台水台電">台水台電</label>
+        <label><input type="checkbox" value="有電梯">有電梯</label>
+        <label><input type="checkbox" value="有汽車位">有汽車位</label>
+        <label><input type="checkbox" value="有機車位">有機車位</label>
+        <label><input type="checkbox" value="可開伙">可開伙</label>
+        <label><input type="checkbox" value="有陽台">有陽台</label>
+        <label><input type="checkbox" value="多間可選">多間可選</label>
+      </div>
+
+      <label>寵物條件（可複選）</label>
+      <div class="checks" id="petChecks">
+        <label><input type="checkbox" value="可寵">可寵</label>
+        <label><input type="checkbox" value="可貓">可貓</label>
+        <label><input type="checkbox" value="可狗">可狗</label>
+        <label><input type="checkbox" value="禁寵">禁寵</label>
+        <label><input type="checkbox" value="寵物可談">寵物可談</label>
+      </div>
+
+      <label>房屋照片（可一次選多張）</label>
+      <input id="photos" type="file" accept="image/*" multiple>
+      <p class="small">編輯房屋時，原有照片會保留；新增照片會接續上傳。</p>
+
+      <div class="actions">
+        <button id="saveDraft" type="button" class="secondary">儲存未上架</button>
+        <button id="publish" type="button">儲存並上架</button>
+        <button id="cancel" type="button" class="secondary">取消</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const notice = $('notice');
+  let client = null;
+  let currentUser = null;
+  let staffReady = false;
+
+  function message(text) {
+    if (notice) notice.textContent = text;
+  }
+
+  function checkedValues(container) {
+    return [...$(container).querySelectorAll('input:checked')].map(x => x.value);
+  }
+
+  function setChecks(container, values) {
+    $(container).querySelectorAll('input').forEach(x => {
+      x.checked = values.includes(x.value);
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  async function checkStaff() {
+    const { data, error } = await client.rpc('is_property_staff');
+    if (error) {
+      message('無法確認管理權限：' + error.message);
+      return false;
+    }
+    if (data !== true) {
+      message('這個帳號目前沒有房屋管理權限。');
+      return false;
+    }
+    return true;
+  }
+
+  async function loadProperties() {
+    const { data, error } = await client
+      .from('properties')
+      .select('*')
+      .order('created_at', { ascending:false });
+
+    if (error) {
+      message('讀取房屋失敗：' + error.message);
+      return;
+    }
+
+    $('propertyList').innerHTML = (data || []).map(p => `
+      <div class="property">
+        <strong>${escapeHtml(p.title)}｜${Number(p.rent || 0).toLocaleString()} 元</strong>
+        <div class="small">${escapeHtml(p.district)}・${escapeHtml(p.status)}</div>
+        <div class="actions">
+          <button type="button" class="secondary" data-edit="${p.id}">編輯</button>
+          <button type="button" data-status="${p.id}" data-next="${p.status === 'published' ? 'draft' : 'published'}">
+            ${p.status === 'published' ? '下架' : '上架'}
+          </button>
+        </div>
+      </div>`).join('') || '目前沒有房屋資料。';
+
+    $('propertyList').querySelectorAll('[data-edit]').forEach(btn =>
+      btn.addEventListener('click', () => editProperty(data.find(p => p.id === btn.dataset.edit)))
+    );
+
+    $('propertyList').querySelectorAll('[data-status]').forEach(btn =>
+      btn.addEventListener('click', () => changeStatus(btn.dataset.status, btn.dataset.next))
+    );
+  }
+
+  function clearForm() {
+    $('propertyForm').reset();
+    $('propertyId').value = '';
+    setChecks('featureChecks', []);
+    setChecks('petChecks', []);
+    $('formTitle').textContent = '新增房屋';
+    $('propertyForm').classList.remove('hidden');
+  }
+
+  function editProperty(p) {
+    if (!p) return;
+    $('propertyId').value = p.id;
+    $('title').value = p.title || '';
+    $('district').value = p.district || '';
+    $('rent').value = p.rent || '';
+    $('roomType').value = p.room_type || '';
+    $('ping').value = p.ping || '';
+    $('floor').value = p.floor || '';
+    $('address').value = p.address || '';
+    $('description').value = p.description || '';
+    setChecks('featureChecks', p.features || []);
+    setChecks('petChecks', p.pet_options || []);
+    $('formTitle').textContent = '編輯房屋';
+    $('propertyForm').classList.remove('hidden');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  async function changeStatus(id, status) {
+    const { error } = await client.from('properties').update({
+      status,
+      published_at: status === 'published' ? new Date().toISOString() : null
+    }).eq('id', id);
+
+    if (error) {
+      message('更新狀態失敗：' + error.message);
+      return;
+    }
+    message(status === 'published' ? '房屋已上架。' : '房屋已下架。');
+    await loadProperties();
+  }
+
+  async function saveProperty(status) {
+    if (!staffReady) return;
+    const id = $('propertyId').value;
+    const features = checkedValues('featureChecks');
+    const petOptions = checkedValues('petChecks');
+    const payload = {
+      title: $('title').value.trim(),
+      district: $('district').value.trim(),
+      rent: Number($('rent').value),
+      room_type: $('roomType').value.trim() || null,
+      ping: $('ping').value ? Number($('ping').value) : null,
+      floor: $('floor').value.trim() || null,
+      address: $('address').value.trim() || null,
+      description: $('description').value.trim() || null,
+      features,
+      pet_options: petOptions,
+      status,
+      updated_at: new Date().toISOString()
+    };
+
+    if (!payload.title || !payload.district || !payload.rent) {
+      message('請填寫房屋標題、行政區及租金。');
+      return;
+    }
+
+    let propertyId = id;
+    let error;
+
+    if (id) {
+      ({ error } = await client.from('properties').update(payload).eq('id', id));
+    } else {
+      payload.created_by = currentUser.id;
+      const result = await client.from('properties').insert(payload).select('id').single();
+      error = result.error;
+      propertyId = result.data?.id;
+    }
+
+    if (error) {
+      message('儲存房屋失敗：' + error.message);
+      return;
+    }
+
+    const files = [...$('photos').files];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+      const path = `${propertyId}/${Date.now()}_${i}_${safeName}`;
+      const upload = await client.storage.from('property-photos').upload(path, file);
+      if (upload.error) {
+        message('房屋資料已儲存，但照片上傳失敗：' + upload.error.message);
+        return;
+      }
+      const photoInsert = await client.from('property_photos').insert({
+        property_id: propertyId,
+        storage_path: path,
+        sort_order: i + 1
+      });
+      if (photoInsert.error) {
+        message('照片已上傳，但照片資料寫入失敗：' + photoInsert.error.message);
+        return;
+      }
+    }
+
+    message(status === 'published' ? '房屋已成功上架。' : '房屋已儲存為未上架。');
+    $('propertyForm').classList.add('hidden');
+    $('propertyForm').reset();
+    await loadProperties();
+  }
+
+  async function start() {
+    if (!window.supabase?.createClient || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY) {
+      message('Supabase 設定未載入，請確認 supabase-config.js。');
+      return;
+    }
+    client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_PUBLISHABLE_KEY);
+    const { data } = await client.auth.getSession();
+    if (!data.session) return;
+
+    currentUser = data.session.user;
+    $('loginPanel').classList.add('hidden');
+    $('adminPanel').classList.remove('hidden');
+    $('logout').classList.remove('hidden');
+
+    staffReady = await checkStaff();
+    if (staffReady) {
+      message('管理員登入成功。');
+      await loadProperties();
+    }
+  }
+
+  $('login').addEventListener('click', async () => {
+    if (!client) {
+      client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_PUBLISHABLE_KEY);
+    }
+    const { data, error } = await client.auth.signInWithPassword({
+      email:$('email').value.trim(),
+      password:$('password').value
+    });
+    if (error) {
+      alert('登入失敗：' + error.message);
+      return;
+    }
+    currentUser = data.user;
+    await start();
+  });
+
+  $('logout').addEventListener('click', async () => {
+    await client.auth.signOut();
+    location.reload();
+  });
+
+  $('newBtn').addEventListener('click', clearForm);
+  $('cancel').addEventListener('click', () => $('propertyForm').classList.add('hidden'));
+  $('saveDraft').addEventListener('click', () => saveProperty('draft'));
+  $('publish').addEventListener('click', () => saveProperty('published'));
+
+  start();
+})();
+</script>
+</body>
+</html>
