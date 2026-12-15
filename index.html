@@ -201,6 +201,180 @@ document.addEventListener("keydown", event => {
   if (event.key === "ArrowLeft") showHomePhoto(currentPhotoIndex - 1);
   if (event.key === "ArrowRight") showHomePhoto(currentPhotoIndex + 1);
 });
+// ===== Supabase 首頁房屋資料 =====
+(async function loadHomeProperties() {
+  const cards = document.getElementById("cards");
+  const notice = document.getElementById("homeNotice");
+
+  const db = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_PUBLISHABLE_KEY
+  );
+
+  let galleryPhotos = [];
+  let galleryIndex = 0;
+
+  function getKind(roomType) {
+    const value = roomType || "";
+    if (value.includes("套房")) return "套房";
+    if (value.includes("三房")) return "三房";
+    if (value.includes("兩房")) return "兩房";
+    if (value.includes("一房")) return "一房";
+    return value;
+  }
+
+  function openGallery(photos, index) {
+    if (!photos.length) return;
+
+    galleryPhotos = photos;
+    galleryIndex = index;
+
+    const lightbox = document.getElementById("homePhotoLightbox");
+    const large = document.getElementById("homePhotoLarge");
+    const count = document.getElementById("homePhotoCount");
+
+    function updateGallery() {
+      large.src = galleryPhotos[galleryIndex];
+      count.textContent =
+        `${galleryIndex + 1} / ${galleryPhotos.length}`;
+    }
+
+    window.homeDynamicGalleryUpdate = updateGallery;
+    updateGallery();
+    lightbox.classList.add("is-open");
+  }
+
+  try {
+    const { data: properties, error } = await db
+      .from("properties")
+      .select("*")
+      .eq("status", "published")
+      .order("published_at", { ascending: false });
+
+    if (error) throw error;
+
+    cards.innerHTML = "";
+
+    if (!properties || properties.length === 0) {
+      notice.textContent = "目前沒有已上架的房屋。";
+      return;
+    }
+
+    const { data: photos, error: photoError } = await db
+      .from("property_photos")
+      .select("*")
+      .order("sort_order", { ascending: true });
+
+    if (photoError) throw photoError;
+
+    properties.forEach(house => {
+      const housePhotos = (photos || [])
+        .filter(photo => photo.property_id === house.id)
+        .map(photo => {
+          const result = db.storage
+            .from("property-photos")
+            .getPublicUrl(photo.storage_path);
+          return result.data.publicUrl;
+        });
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.district = house.district || "";
+      card.dataset.kind = getKind(house.room_type);
+      card.dataset.price = Number(house.rent || 0);
+
+      const photoBox = document.createElement("div");
+      photoBox.className = "photo";
+
+      if (housePhotos.length) {
+        const track = document.createElement("div");
+        track.style.cssText =
+          "display:flex;overflow-x:auto;width:100%;height:100%;scroll-snap-type:x mandatory;";
+
+        housePhotos.forEach((url, index) => {
+          const img = document.createElement("img");
+          img.src = url;
+          img.alt = house.title || "房屋照片";
+          img.style.cssText =
+            "flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in;";
+
+          img.addEventListener("click", () => {
+            openGallery(housePhotos, index);
+          });
+
+          track.appendChild(img);
+        });
+
+        photoBox.appendChild(track);
+      } else {
+        photoBox.textContent = "暫無房屋照片";
+      }
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = house.room_type || "房屋出租";
+
+      const title = document.createElement("h3");
+      title.textContent =
+        `${house.district || ""}・${house.title || ""}`;
+
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent =
+        `$${Number(house.rent || 0).toLocaleString()} / 月`;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = house.description || "";
+
+      body.append(tag, title, price, meta);
+      card.append(photoBox, body);
+      cards.appendChild(card);
+    });
+
+    notice.textContent = "";
+
+    // 動態照片放大：上一張、下一張
+    document.getElementById("prevHomePhoto")
+      .addEventListener("click", () => {
+        if (!galleryPhotos.length) return;
+        galleryIndex =
+          (galleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        window.homeDynamicGalleryUpdate();
+      });
+
+    document.getElementById("nextHomePhoto")
+      .addEventListener("click", () => {
+        if (!galleryPhotos.length) return;
+        galleryIndex = (galleryIndex + 1) % galleryPhotos.length;
+        window.homeDynamicGalleryUpdate();
+      });
+
+    document.addEventListener("keydown", event => {
+      if (!document.getElementById("homePhotoLightbox")
+        .classList.contains("is-open")) return;
+
+      if (event.key === "ArrowLeft") {
+        galleryIndex =
+          (galleryIndex - 1 + galleryPhotos.length) % galleryPhotos.length;
+        window.homeDynamicGalleryUpdate();
+      }
+
+      if (event.key === "ArrowRight") {
+        galleryIndex = (galleryIndex + 1) % galleryPhotos.length;
+        window.homeDynamicGalleryUpdate();
+      }
+    });
+
+  } catch (error) {
+    console.error("首頁房屋載入失敗：", error);
+    notice.textContent =
+      "房屋資料載入失敗，請稍後再試。";
+  }
+})();
 
 </script>
 </body>
