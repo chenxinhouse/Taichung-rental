@@ -107,6 +107,7 @@ const $ = id => document.getElementById(id);
 let db = null;
 let user = null;
 let staffReady = false;
+let currentPhotos = [];
 
 function msg(text){ $('notice').textContent = text; }
 
@@ -166,6 +167,122 @@ async function loadProperties(){
 }
 
 
+
+function renderExistingPhotos(propertyId){
+  const container = $('existingPhotos');
+  container.innerHTML = '';
+
+  currentPhotos.forEach((photo, index) => {
+    const {data:urlData} = db.storage.from('property-photos').getPublicUrl(photo.storage_path);
+    const item = document.createElement('div');
+    item.style.display = 'inline-flex';
+    item.style.flexDirection = 'column';
+    item.style.alignItems = 'center';
+    item.style.gap = '5px';
+    item.style.padding = '7px';
+    item.style.border = '1px solid #ddd';
+    item.style.borderRadius = '8px';
+
+    const img = document.createElement('img');
+    img.src = urlData.publicUrl;
+    img.alt = '房屋照片';
+    img.style.width = '125px';
+    img.style.height = '100px';
+    img.style.objectFit = 'cover';
+    img.style.borderRadius = '7px';
+
+    const label = document.createElement('div');
+    label.className = 'small';
+    label.textContent = index === 0 ? '第 1 張・封面' : `第 ${index + 1} 張`;
+
+    const controls = document.createElement('div');
+    const up = document.createElement('button');
+    up.type = 'button';
+    up.className = 'secondary';
+    up.textContent = '上移 ↑';
+    up.disabled = index === 0;
+    up.onclick = () => movePhoto(index, -1, propertyId);
+
+    const down = document.createElement('button');
+    down.type = 'button';
+    down.className = 'secondary';
+    down.textContent = '下移 ↓';
+    down.disabled = index === currentPhotos.length - 1;
+    down.onclick = () => movePhoto(index, 1, propertyId);
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.textContent = '刪除照片';
+    del.style.background = '#c0392b';
+    del.onclick = () => deletePhoto(photo, propertyId, del);
+
+    controls.append(up, down);
+    item.append(img, label, controls, del);
+    container.appendChild(item);
+  });
+}
+
+async function persistPhotoOrder(propertyId){
+  for(let i = 0; i < currentPhotos.length; i++){
+    const {error} = await db.from('property_photos')
+      .update({sort_order:(i + 1) * 10})
+      .eq('id', currentPhotos[i].id)
+      .eq('property_id', propertyId);
+    if(error) return error;
+  }
+  currentPhotos = currentPhotos.map((photo, i) => ({
+    ...photo, sort_order:(i + 1) * 10
+  }));
+  return null;
+}
+
+async function movePhoto(index, direction, propertyId){
+  const target = index + direction;
+  if(target < 0 || target >= currentPhotos.length) return;
+
+  [currentPhotos[index], currentPhotos[target]] =
+    [currentPhotos[target], currentPhotos[index]];
+  renderExistingPhotos(propertyId);
+
+  const error = await persistPhotoOrder(propertyId);
+  if(error){
+    alert('排序儲存失敗：' + error.message + '。請重新開啟房屋確認順序。');
+    return;
+  }
+  renderExistingPhotos(propertyId);
+}
+
+async function deletePhoto(photo, propertyId, button){
+  if(!confirm('確定刪除這張照片嗎？此操作無法復原。')) return;
+  button.disabled = true;
+
+  const {error:rowError} = await db.from('property_photos')
+    .delete()
+    .eq('id', photo.id)
+    .eq('property_id', propertyId);
+
+  if(rowError){
+    alert('刪除照片資料失敗：' + rowError.message);
+    button.disabled = false;
+    return;
+  }
+
+  const {error:storageError} = await db.storage.from('property-photos')
+    .remove([photo.storage_path]);
+
+  currentPhotos = currentPhotos.filter(item => item.id !== photo.id);
+  const orderError = await persistPhotoOrder(propertyId);
+  renderExistingPhotos(propertyId);
+
+  if(orderError){
+    alert('照片已刪除，但剩餘照片排序更新失敗：' + orderError.message);
+  }else if(storageError){
+    alert('照片資料已刪除，但儲存空間檔案未能刪除：' + storageError.message);
+  }else{
+    alert('照片已刪除。');
+  }
+}
+
 async function editProperty(p){
   if(!p)return;
 
@@ -194,71 +311,10 @@ async function editProperty(p){
     return;
   }
 
-  $('existingPhotos').innerHTML = '';
+  currentPhotos = data || [];
+  renderExistingPhotos(p.id);
 
- for(const photo of (data || [])){
-  const {data:urlData} = db.storage
-    .from('property-photos')
-    .getPublicUrl(photo.storage_path);
-
-  const item = document.createElement('div');
-  item.style.display = 'inline-flex';
-  item.style.flexDirection = 'column';
-  item.style.gap = '6px';
-  item.style.margin = '5px';
-
-  const img = document.createElement('img');
-  img.src = urlData.publicUrl;
-  img.alt = '房屋照片';
-  img.style.width = '125px';
-  img.style.height = '100px';
-  img.style.objectFit = 'cover';
-  img.style.borderRadius = '8px';
-
-  const del = document.createElement('button');
-  del.textContent = '刪除照片';
-  del.style.background = '#c0392b';
-  del.style.color = 'white';
-  del.style.border = 'none';
-  del.style.padding = '6px';
-  del.style.borderRadius = '5px';
-
-  del.onclick = async () => {
-    if(!confirm('確定刪除這張照片嗎？')) return;
-
-    del.disabled = true;
-
-    const {error:rowError} = await db
-      .from('property_photos')
-      .delete()
-      .eq('id', photo.id)
-      .eq('property_id', p.id);
-
-    if(rowError){
-      alert('刪除失敗：' + rowError.message);
-      del.disabled = false;
-      return;
-    }
-
-    const {error:storageError} = await db.storage
-      .from('property-photos')
-      .remove([photo.storage_path]);
-
-    item.remove();
-
-    if(storageError){
-      alert('照片資料已刪除，但儲存空間中的檔案未能刪除：' + storageError.message);
-    }else{
-      alert('照片已刪除');
-    }
-  };
-
-  item.appendChild(img);
-  item.appendChild(del);
-  $('existingPhotos').appendChild(item);
-}
-
-  if(!data || data.length === 0){
+  if(currentPhotos.length === 0){
     $('existingPhotos').textContent = '沒有讀取到照片資料';
   }
 
@@ -281,6 +337,7 @@ async function changeStatus(id,status){
 function newProperty(){
   $('propertyForm').reset();
   $('propertyId').value = '';
+  currentPhotos = [];
   $('existingPhotos').textContent = '新房屋尚無照片';
   $('formTitle').textContent = '新增房屋';
   setFeatures([]);
