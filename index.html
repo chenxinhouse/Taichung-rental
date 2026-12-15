@@ -180,6 +180,33 @@ footer{padding:34px 0 42px;text-align:center;color:var(--muted);font-size:13px}
 
 
 document.getElementById('searchBtn').addEventListener('click', () => {
+  const d = document.getElementById('district').value;
+  const k = document.getElementById('kind').value;
+  const b = Number(document.getElementById('budget').value || 0);
+
+  const selected = [
+    ...document.querySelectorAll('.extra-filter:checked')
+  ].map(input => input.value);
+
+  let shown = 0;
+
+  document.querySelectorAll('#cards .card').forEach(card => {
+    const options = JSON.parse(card.dataset.options || '[]');
+
+    const ok =
+      (!d || card.dataset.district === d) &&
+      (!k || card.dataset.kind === k) &&
+      (!b || Number(card.dataset.price) <= b) &&
+      selected.every(option => options.includes(option));
+
+    card.hidden = !ok;
+    if (ok) shown++;
+  });
+
+  if (!shown) {
+    alert('目前沒有符合條件的房屋，請調整篩選條件。');
+  }
+});
   const district = document.getElementById('district').value;
   const kind = document.getElementById('kind').value;
   const budget = Number(document.getElementById('budget').value || 0);
