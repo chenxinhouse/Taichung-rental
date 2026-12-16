@@ -154,7 +154,6 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
  .results-layout{grid-template-columns:1fr!important}
  .filters{position:static!important}
 }
-
 /* ===== 蜂築手機版頁首品牌字體修正 ===== */
 
 .brand {
