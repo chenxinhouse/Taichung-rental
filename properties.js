@@ -1,12 +1,8 @@
-
 (() => {
   'use strict';
 
-  const $ = (selector, root = document) =>
-    root.querySelector(selector);
-
-  const $$ = (selector, root = document) =>
-    [...root.querySelectorAll(selector)];
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
   const grid = $('#propertyGrid');
   const count = $('#resultCount');
@@ -17,8 +13,7 @@
   let properties = [];
   let photos = [];
 
-  const money = value =>
-    Number(value || 0).toLocaleString('zh-TW');
+  const money = value => Number(value || 0).toLocaleString('zh-TW');
 
   function normalizeText(value) {
     return String(value || '').trim().toLowerCase();
@@ -26,12 +21,9 @@
 
   function getOptions(property) {
     const pets = Array.isArray(property.pet_options)
-      ? property.pet_options
-      : [];
-
+      ? property.pet_options : [];
     const features = Array.isArray(property.features)
-      ? property.features
-      : [];
+      ? property.features : [];
 
     return [...new Set([...pets, ...features].filter(Boolean))];
   }
@@ -49,7 +41,6 @@
     return text;
   }
 
-  // 取得 Supabase 房屋照片網址
   function photoUrl(path) {
     if (!path) return '';
 
@@ -64,19 +55,16 @@
     return result.data?.publicUrl || '';
   }
 
-  // 取得每間房屋的照片
   function getPropertyPhotos(propertyId) {
     return photos
       .filter(photo => photo.property_id === propertyId)
       .sort((a, b) =>
-        Number(a.sort_order || 0) -
-        Number(b.sort_order || 0)
+        Number(a.sort_order || 0) - Number(b.sort_order || 0)
       )
       .map(photo => photoUrl(photo.storage_path))
       .filter(Boolean);
   }
 
-  // 建立房屋卡片
   function createCard(property) {
     const options = getOptions(property);
     const images = getPropertyPhotos(property.id);
@@ -84,26 +72,15 @@
     const card = document.createElement('article');
     card.className = 'property-card';
 
-    // 房屋照片區
     const photoArea = document.createElement('div');
     photoArea.className = 'property-card-photo';
 
-    if (images.length > 0) {
+    if (images.length) {
       const image = document.createElement('img');
 
       image.src = images[0];
       image.alt = property.title || '房屋照片';
       image.loading = 'lazy';
-
-      image.onerror = () => {
-        image.style.display = 'none';
-
-        const placeholder = document.createElement('div');
-        placeholder.className = 'photo-placeholder';
-        placeholder.textContent = '照片暫時無法載入';
-
-        photoArea.appendChild(placeholder);
-      };
 
       photoArea.appendChild(image);
 
@@ -124,7 +101,6 @@
       photoArea.appendChild(placeholder);
     }
 
-    // 房屋文字區
     const body = document.createElement('div');
     body.className = 'property-card-body';
 
@@ -158,7 +134,6 @@
     body.append(district, title, rent, featureList);
     card.append(photoArea, body);
 
-    // 點擊卡片進入獨立房屋詳細頁
     card.tabIndex = 0;
     card.setAttribute('role', 'link');
     card.setAttribute(
@@ -168,8 +143,6 @@
 
     const detailUrl =
       `property.html?id=${encodeURIComponent(property.id)}`;
-
-    card.style.cursor = 'pointer';
 
     card.addEventListener('click', event => {
       if (event.target.closest('button')) return;
@@ -187,16 +160,13 @@
     return card;
   }
 
-  // 取得已勾選的條件
   function selectedValues(name) {
     return $$(`input[name="${name}"]:checked`)
       .map(input => input.value);
   }
 
-  // 判斷房屋是否符合篩選條件
   function matchesProperty(property) {
     const district = $('#district')?.value || '';
-
     const kinds = selectedValues('kind');
     const pets = selectedValues('pet');
     const features = selectedValues('feature');
@@ -254,7 +224,6 @@
     return true;
   }
 
-  // 房屋排序
   function sortProperties(items) {
     const sort = $('#sort')?.value || 'newest';
     const result = [...items];
@@ -284,7 +253,6 @@
     return result;
   }
 
-  // 顯示房屋列表
   function render() {
     if (!grid) return;
 
@@ -298,4 +266,160 @@
       grid.appendChild(createCard(property));
     });
 
-    if
+    if (count) {
+      count.textContent = `共 ${filtered.length} 間物件`;
+    }
+
+    const noResults = filtered.length === 0;
+
+    if (emptyState) {
+      emptyState.hidden = !noResults;
+    }
+
+    grid.hidden = noResults;
+  }
+
+  function clearFilters() {
+    if ($('#district')) {
+      $('#district').value = '';
+    }
+
+    if ($('#minRent')) {
+      $('#minRent').value = '';
+    }
+
+    if ($('#maxRent')) {
+      $('#maxRent').value = '';
+    }
+
+    if ($('#keyword')) {
+      $('#keyword').value = '';
+    }
+
+    $$(
+      'input[name="kind"], input[name="pet"], input[name="feature"]'
+    ).forEach(input => {
+      input.checked = false;
+    });
+
+    if ($('#sort')) {
+      $('#sort').value = 'newest';
+    }
+
+    render();
+  }
+
+  function bindEvents() {
+    $('#applyFilters')?.addEventListener('click', render);
+    $('#searchButton')?.addEventListener('click', render);
+    $('#resetButton')?.addEventListener('click', clearFilters);
+    $('#clearFilters')?.addEventListener('click', clearFilters);
+    $('#emptyReset')?.addEventListener('click', clearFilters);
+
+    $('#keyword')?.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        render();
+      }
+    });
+
+    $('#sort')?.addEventListener('change', render);
+
+    $$('[data-max]').forEach(button => {
+      button.addEventListener('click', () => {
+        if ($('#minRent')) {
+          $('#minRent').value = '';
+        }
+
+        if ($('#maxRent')) {
+          $('#maxRent').value = button.dataset.max;
+        }
+
+        render();
+      });
+    });
+  }
+
+  async function loadProperties() {
+    if (!grid) return;
+
+    try {
+      if (
+        !window.supabase ||
+        !window.SUPABASE_URL ||
+        !window.SUPABASE_PUBLISHABLE_KEY
+      ) {
+        throw new Error(
+          'Supabase 設定未載入，請確認 supabase-config.js。'
+        );
+      }
+
+      db = window.supabase.createClient(
+        window.SUPABASE_URL,
+        window.SUPABASE_PUBLISHABLE_KEY
+      );
+
+      const [propertyResult, photoResult] = await Promise.all([
+        db.from('properties')
+          .select('*')
+          .eq('status', 'published')
+          .order('published_at', { ascending: false }),
+
+        db.from('property_photos')
+          .select('id,property_id,storage_path,sort_order')
+          .order('sort_order', { ascending: true })
+      ]);
+
+      if (propertyResult.error) {
+        throw propertyResult.error;
+      }
+
+      if (photoResult.error) {
+        throw photoResult.error;
+      }
+
+      properties = propertyResult.data || [];
+      photos = photoResult.data || [];
+
+      if (demoNotice) {
+        demoNotice.hidden = true;
+      }
+
+      if (!properties.length) {
+        grid.innerHTML =
+          '<p class="empty-message">目前沒有已上架的房屋。</p>';
+
+        if (count) {
+          count.textContent = '共 0 間物件';
+        }
+
+        if (emptyState) {
+          emptyState.hidden = true;
+        }
+
+        return;
+      }
+
+      render();
+
+    } catch (error) {
+      console.error('房屋列表載入失敗：', error);
+
+      grid.innerHTML =
+        '<p class="empty-message">房屋資料載入失敗，請稍後重新整理。若持續發生，請確認 Supabase 設定及資料表權限。</p>';
+
+      if (count) {
+        count.textContent = '房屋資料載入失敗';
+      }
+
+      if (demoNotice) {
+        demoNotice.hidden = false;
+        demoNotice.textContent =
+          '目前無法讀取正式房源，請確認 Supabase 設定與資料表權限。';
+      }
+    }
+  }
+
+  bindEvents();
+  loadProperties();
+
+})();
