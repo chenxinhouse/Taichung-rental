@@ -878,3 +878,99 @@ a:focus-visible {
     text-align: center;
   }
 }
+
+/* =================================
+   蜂築 BEE LIVING 品牌統一修正
+   手機版與電腦版
+================================= */
+
+html,
+body {
+  background-color: #FDF7E7 !important;
+  color: #514F43;
+}
+
+.site-header {
+  background: #FDF7E7 !important;
+  border-bottom: 1px solid #EFE5D0;
+}
+
+.header-inner {
+  background: transparent;
+}
+
+.brand-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+}
+
+.brand-name {
+  color: #787966 !important;
+}
+
+.brand-tagline {
+  color: #514F43 !important;
+}
+
+.brand-en {
+  color: #898775 !important;
+}
+
+.top-nav {
+  color: #514F43;
+}
+
+.top-nav a.active {
+  color: #787966 !important;
+}
+
+.line-link {
+  background: #F5C66D !important;
+  color: #51452F !important;
+}
+
+.mobile-nav {
+  background: #FDF7E7 !important;
+}
+
+.page-wrap {
+  background: transparent;
+}
+
+.search-panel,
+.filters,
+.property-card,
+.empty-state {
+  background: #FFFCF5 !important;
+}
+
+.primary-button {
+  background: #F5C66D !important;
+  color: #51452F !important;
+}
+
+.feature-tag,
+.demo-notice {
+  background: #FBEAC7 !important;
+  color: #787966 !important;
+}
+
+.site-footer {
+  background: #FDF7E7 !important;
+}
+
+@media (max-width: 650px) {
+  .header-inner {
+    min-height: 72px;
+  }
+
+  .brand-logo {
+    width: 43px;
+    height: 43px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+}
