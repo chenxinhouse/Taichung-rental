@@ -114,20 +114,47 @@ body{background:#FDF7E7;color:#514F43}
 .primary-button{background:#F5C66D;color:#51452F}
 .feature-tag,.demo-notice{background:#FBEAC7;color:#787966}
 .site-footer{border-color:#EFE5D0}
-/* 蜂築｜找房列表照片比例統一 */
-.property-card-photo {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  height: auto !important;
-  overflow: hidden;
-  position: relative;
-  background: #FDF7E7;
-}
 
-.property-card-photo img {
+
+/* 房屋列表照片：同時對應目前 properties.js 的 property-card-photo */
+.property-photo,
+.property-card-photo {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #FBEAC7;
+}
+.property-photo > img,
+.property-card-photo > img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+.property-photo .photo-label,
+.property-card-photo .photo-count {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255,253,248,.92);
+  color: #787966;
+  font-size: 12px;
+  font-weight: 700;
+}
+.property-card-photo .photo-placeholder {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #787966;
+  background: #FBEAC7;
+}
+@media (max-width: 650px) {
+  .property-photo,
+  .property-card-photo { height: 220px; }
 }
