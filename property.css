@@ -10,3 +10,24 @@
 .lightbox{display:none;position:fixed;inset:0;z-index:9999;background:#000e;align-items:center;justify-content:center;padding:24px}.lightbox.open{display:flex}.lightbox img{max-width:88vw;max-height:85vh;object-fit:contain}.lightbox button{position:absolute;border:0;border-radius:50%;background:#ffffff26;color:white;width:46px;height:46px;font-size:32px}.lightbox-close{top:18px;right:20px}.lightbox-arrow{top:50%;transform:translateY(-50%)}#lightboxPrev{left:18px}#lightboxNext{right:18px}#lightboxCount{position:absolute;bottom:18px;color:white}
 @media(max-width:760px){.header-inner{min-height:82px;padding:8px 4%}.brand-logo{width:58px;height:62px}.brand-name{font-size:21px}.brand-tagline{font-size:15px}.brand-en{font-size:10px}.top-nav{display:none}.mobile-menu{display:block;border:0;background:transparent;color:var(--olive);font-size:27px}.mobile-nav{display:none;padding:8px 4% 16px;background:var(--paper)}.mobile-nav.open{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mobile-nav a{padding:10px;border-radius:10px;background:var(--cream);text-align:center;color:var(--olive)}.page-wrap{margin:18px auto 45px}#propertyDetail{grid-template-columns:1fr;gap:14px}.photo-main{aspect-ratio:4/3;border-radius:15px}.detail-card{padding:20px;border-radius:16px}.detail-card h1{font-size:26px}.rent-line strong{font-size:32px}.related-grid{grid-template-columns:1fr 1fr}.related-card img{height:120px}.line-cta{font-size:18px;padding:15px}.copy-actions{display:grid;grid-template-columns:1fr 1fr}.copy-actions .copy-button:first-child{grid-column:1/-1}}
 @media(max-width:390px){.quick-facts{grid-template-columns:repeat(2,1fr)}.related-grid{grid-template-columns:1fr}.copy-actions{grid-template-columns:1fr}}
+/* 手機版房屋詳細頁照片與內容 */
+@media (max-width: 760px) {
+  #propertyDetail {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .photo-section {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .photo-main {
+    width: 100%;
+  }
+
+  .detail-card {
+    width: 100%;
+    min-width: 0;
+  }
+}
