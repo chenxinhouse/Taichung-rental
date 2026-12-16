@@ -257,6 +257,45 @@ body.dark-mode .hero{filter:saturate(.82) brightness(.82)}
   .search>.btn { font-size:15px; min-height:42px; }
 }
 
+
+/* ===== 2026-12-16 手機頁首品牌加大、搜尋區上移 3cm ===== */
+@media (max-width:700px) {
+  .site-header {
+    min-height:78px;
+    height:78px;
+    padding-left:10px;
+    padding-right:10px;
+  }
+  .brand {
+    gap:6px;
+  }
+  .brand-logo {
+    width:49px;
+    height:59px;
+  }
+  .brand-copy {
+    column-gap:9px;
+  }
+  .brand-name {
+    font-size:21px;
+    letter-spacing:1.2px;
+  }
+  .brand-tagline {
+    font-size:13px;
+    letter-spacing:.45px;
+  }
+  .brand-en {
+    font-size:9px;
+    letter-spacing:1.7px;
+  }
+  /* 3cm = 113.4 CSS px at 96dpi; move the complete search panel */
+  .search {
+    position:relative;
+    z-index:5;
+    margin-top:-3cm;
+  }
+}
+
 </style>
 </head>
 <body>
