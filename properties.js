@@ -1,218 +1,199 @@
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const grid = $("propertyGrid");
-  const notice = $("notice");
-  let allProperties = [];
-  let photosByProperty = {};
 
-  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
-
-  function publicPhotoUrl(path) {
-    if (!path) return "";
-    if (/^https?:\/\//i.test(path)) return path;
-    const { data } = window.supabaseClient.storage.from("property-photos").getPublicUrl(path);
-    return data?.publicUrl || "";
+/*
+ * 第一階段：前端版型測試資料。
+ * 下列房源全部是 DEMO 示意資料，不是真實出租物件。
+ * 第二階段串接 Supabase 後，會改由資料庫讀取正式房源。
+ */
+const DEMO_PROPERTIES = [
+  {
+    id: "demo-001", title: "西屯區・明亮舒適兩房", district: "西屯區",
+    address: "台中市西屯區（示意地址）", rent: 25000, kind: "兩房", ping: 18,
+    floor: "中樓層", pet: ["可談"], features: ["電梯", "陽台", "可開伙", "洗衣機", "可租屋補助"],
+    publishedAt: "2026-12-12", isDemo: true
+  },
+  {
+    id: "demo-002", title: "南屯區・溫馨家庭三房", district: "南屯區",
+    address: "台中市南屯區（示意地址）", rent: 35000, kind: "三房", ping: 28,
+    floor: "高樓層", pet: ["禁寵"], features: ["電梯", "陽台", "可開伙", "汽車位", "可入戶籍"],
+    publishedAt: "2026-12-10", isDemo: true
+  },
+  {
+    id: "demo-003", title: "北屯區・採光質感套房", district: "北屯區",
+    address: "台中市北屯區（示意地址）", rent: 12000, kind: "套房", ping: 9,
+    floor: "低樓層", pet: ["可貓"], features: ["洗衣機", "機車位", "電梯"],
+    publishedAt: "2026-12-08", isDemo: true
+  },
+  {
+    id: "demo-004", title: "西區・生活機能一房", district: "西區",
+    address: "台中市西區（示意地址）", rent: 18000, kind: "一房", ping: 13,
+    floor: "中樓層", pet: ["可狗"], features: ["陽台", "可開伙", "可租屋補助"],
+    publishedAt: "2026-12-06", isDemo: true
+  },
+  {
+    id: "demo-005", title: "太平區・寬敞整層住家", district: "太平區",
+    address: "台中市太平區（示意地址）", rent: 22000, kind: "整層住家", ping: 24,
+    floor: "透天", pet: ["可寵"], features: ["可開伙", "汽車位", "機車位", "可入戶籍"],
+    publishedAt: "2026-12-04", isDemo: true
+  },
+  {
+    id: "demo-006", title: "北區・簡約四房家庭宅", district: "北區",
+    address: "台中市北區（示意地址）", rent: 42000, kind: "四房以上", ping: 36,
+    floor: "高樓層", pet: ["可談"], features: ["電梯", "陽台", "可開伙", "汽車位", "洗衣機"],
+    publishedAt: "2026-12-01", isDemo: true
   }
+];
 
-  function renderPhoto(property, index) {
-    const photos = photosByProperty[property.id] || [];
-    if (!photos.length) return '<div class="photo-placeholder">尚未提供照片</div>';
-    const photo = photos[index % photos.length];
-    const url = publicPhotoUrl(photo.storage_path);
-    return `<img
-  src="${escapeHtml(url)}"
-  alt="${escapeHtml(property.title)} 房屋照片"
-  data-photo-open="${escapeHtml(property.id)}"
-  data-photo-index="${index}"
-  loading="lazy"
->`;
-  }
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-  function render() {
-    const district = $("district").value;
-    const roomType = $("roomType").value;
-    const maxRent = Number($("maxRent").value) || Infinity;
-    const keyword = $("keyword").value.trim().toLowerCase();
-    const sort = $("sort").value;
+function selectedValues(name) {
+  return $$(`input[name="${name}"]:checked`).map((input) => input.value);
+}
 
-    let rows = allProperties.filter(p => {
-      const text = [p.title,p.address,p.district,p.description].join(" ").toLowerCase();
-      return (!district || p.district === district)
-        && (!roomType || p.room_type === roomType)
-        && Number(p.rent) <= maxRent
-        && (!keyword || text.includes(keyword));
-    });
-    if (sort === "rent-asc") rows.sort((a,b) => Number(a.rent)-Number(b.rent));
-    else if (sort === "rent-desc") rows.sort((a,b) => Number(b.rent)-Number(a.rent));
-    else rows.sort((a,b) => new Date(b.published_at || b.created_at)-new Date(a.published_at || a.created_at));
+function getFilters() {
+  return {
+    keyword: $("#keyword").value.trim().toLowerCase(),
+    district: $("#district").value,
+    kinds: selectedValues("kind"),
+    pets: selectedValues("pet"),
+    features: selectedValues("feature"),
+    minRent: Number($("#minRent").value) || 0,
+    maxRent: Number($("#maxRent").value) || Infinity,
+    sort: $("#sort").value
+  };
+}
 
-    $("resultCount").textContent = `找到 ${rows.length} 間房屋`;
-    if (!rows.length) {
-      grid.innerHTML = '<div class="empty">目前沒有符合條件的已公開房屋。</div>';
-      return;
-    }
-    grid.innerHTML = rows.map(p => {
-      const photos = photosByProperty[p.id] || [];
-      const room = p.room_type ? escapeHtml(p.room_type) : "房型未提供";
-      const ping = p.ping ? `${escapeHtml(p.ping)} 坪` : "";
-      const floor = p.floor ? `${escapeHtml(p.floor)} 樓` : "";
-      return `<article class="property-card">
-        <div class="photo-wrap" data-photo-card="${escapeHtml(p.id)}">
-          <div class="photo-content">${renderPhoto(p,0)}</div>
-          ${photos.length > 1 ? `<div class="photo-count">1 / ${photos.length}</div><div class="photo-controls"><button type="button" data-prev="${escapeHtml(p.id)}" aria-label="上一張">‹</button><button type="button" data-next="${escapeHtml(p.id)}" aria-label="下一張">›</button></div>` : ""}
-        </div>
-        <div class="card-body">
-          <div class="district-tag">${escapeHtml(p.district || "台中市")}</div>
-          <h2>${escapeHtml(p.title || "房屋出租")}</h2>
-          <div class="meta">${room}${ping ? " ・ "+ping : ""}${floor ? " ・ "+floor : ""}<br>${escapeHtml(p.address || "")}</div>
-          <div class="rent">${Number(p.rent).toLocaleString("zh-TW")} <small>元／月</small></div>
-          ${p.description ? `<p class="description">${escapeHtml(p.description)}</p>` : ""}
-        </div>
-      </article>`;
-    }).join("");
-    bindPhotoClick();
-    grid.querySelectorAll("[data-prev],[data-next]").forEach(btn => btn.addEventListener("click", () => {
-      const id = btn.dataset.prev || btn.dataset.next;
-      const photos = photosByProperty[id] || [];
-      if (!photos.length) return;
-      const wrap = grid.querySelector(`[data-photo-card="${CSS.escape(id)}"]`);
-      let current = Number(wrap.dataset.index || 0);
-      current = btn.dataset.next ? (current+1)%photos.length : (current-1+photos.length)%photos.length;
-      wrap.dataset.index = current;
-      wrap.querySelector(".photo-content").innerHTML = renderPhoto(allProperties.find(p=>p.id===id), current);
-      bindPhotoClick();
-      wrap.querySelector(".photo-count").textContent = `${current+1} / ${photos.length}`;
-    }));
-  }
+function matchesProperty(property, filters) {
+  const searchable = [
+    property.title, property.district, property.address, property.kind,
+    property.pet.join(" "), property.features.join(" ")
+  ].join(" ").toLowerCase();
 
-  // 全螢幕照片放大檢視
-  let lightboxPropertyId = null;
-  let lightboxIndex = 0;
+  return (!filters.keyword || searchable.includes(filters.keyword)) &&
+    (!filters.district || property.district === filters.district) &&
+    (!filters.kinds.length || filters.kinds.includes(property.kind)) &&
+    (!filters.pets.length || filters.pets.some((pet) => property.pet.includes(pet))) &&
+    filters.features.every((feature) => property.features.includes(feature)) &&
+    property.rent >= filters.minRent &&
+    property.rent <= filters.maxRent;
+}
 
-  const lightbox = document.createElement("div");
-  lightbox.className = "photo-lightbox";
-  lightbox.innerHTML = `
-    <button class="lightbox-close" type="button" aria-label="關閉">×</button>
-    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="上一張">‹</button>
-    <div class="lightbox-stage">
-      <img class="lightbox-image" alt="房屋照片放大檢視">
-    </div>
-    <button class="lightbox-arrow lightbox-next" type="button" aria-label="下一張">›</button>
-    <div class="lightbox-caption"></div>
-    <div class="lightbox-count"></div>
-    <div class="lightbox-help">可使用左右方向鍵切換照片，按 ESC 關閉</div>
-  `;
-  document.body.appendChild(lightbox);
+function formatRent(amount) {
+  return new Intl.NumberFormat("zh-TW").format(amount);
+}
 
-  function showLightboxPhoto() {
-    const property = allProperties.find(p => p.id === lightboxPropertyId);
-    const photos = photosByProperty[lightboxPropertyId] || [];
-    if (!property || !photos.length) return;
+function createPropertyCard(property) {
+  const article = document.createElement("article");
+  article.className = "property-card";
 
-    lightboxIndex = (lightboxIndex + photos.length) % photos.length;
-    const photo = photos[lightboxIndex];
+  const photo = document.createElement("div");
+  photo.className = "property-photo";
+  photo.textContent = "正式房屋照片將於管理後台上傳";
+  const photoLabel = document.createElement("span");
+  photoLabel.className = "photo-label";
+  photoLabel.textContent = "版型示意";
+  photo.append(photoLabel);
 
-    lightbox.querySelector(".lightbox-image").src =
-      publicPhotoUrl(photo.storage_path);
-    lightbox.querySelector(".lightbox-caption").textContent =
-      property.title || "房屋照片";
-    lightbox.querySelector(".lightbox-count").textContent =
-      `${lightboxIndex + 1} / ${photos.length}`;
-  }
+  const body = document.createElement("div");
+  body.className = "property-body";
 
-  function openLightbox(propertyId, index) {
-    lightboxPropertyId = propertyId;
-    lightboxIndex = index;
-    showLightboxPhoto();
-    lightbox.classList.add("is-open");
-    document.body.classList.add("lightbox-open");
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove("is-open");
-    document.body.classList.remove("lightbox-open");
-  }
-
-   // 直接為每張房屋照片綁定放大功能
-  function bindPhotoClick() {
-    grid.querySelectorAll("[data-photo-open]").forEach(img => {
-      img.addEventListener("click", () => {
-        openLightbox(
-          img.dataset.photoOpen,
-          Number(img.dataset.photoIndex || 0)
-        );
-      });
-    });
-  }
-
-  lightbox.querySelector(".lightbox-close")
-    .addEventListener("click", closeLightbox);
-
-  lightbox.querySelector(".lightbox-prev").addEventListener("click", () => {
-    lightboxIndex--;
-    showLightboxPhoto();
+  const tags = document.createElement("div");
+  tags.className = "property-tags";
+  [property.kind, ...property.pet].forEach((label) => {
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = label;
+    tags.append(tag);
   });
 
-  lightbox.querySelector(".lightbox-next").addEventListener("click", () => {
-    lightboxIndex++;
-    showLightboxPhoto();
+  const title = document.createElement("h3");
+  title.textContent = property.title;
+  const location = document.createElement("p");
+  location.className = "location";
+  location.textContent = property.address;
+
+  const price = document.createElement("div");
+  price.className = "price";
+  price.textContent = `$${formatRent(property.rent)}`;
+  const perMonth = document.createElement("small");
+  perMonth.textContent = " / 月";
+  price.append(perMonth);
+
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  meta.textContent = `${property.kind}｜約 ${property.ping} 坪｜${property.floor}`;
+
+  const features = document.createElement("div");
+  features.className = "feature-list";
+  property.features.forEach((feature) => {
+    const item = document.createElement("span");
+    item.textContent = feature;
+    features.append(item);
   });
 
-  lightbox.addEventListener("click", event => {
-    if (event.target === lightbox) closeLightbox();
-  });
+  const bottom = document.createElement("div");
+  bottom.className = "card-bottom";
+  const note = document.createElement("small");
+  note.textContent = "測試資料・非實際房源";
+  const ask = document.createElement("a");
+  ask.className = "ask-link";
+  ask.href = "https://lin.ee/p6nuWFY";
+  ask.target = "_blank";
+  ask.rel = "noopener";
+  ask.textContent = "LINE 詢問 →";
+  bottom.append(note, ask);
 
-  document.addEventListener("keydown", event => {
-    if (!lightbox.classList.contains("is-open")) return;
-    if (event.key === "Escape") closeLightbox();
-    if (event.key === "ArrowLeft") {
-      lightboxIndex--;
-      showLightboxPhoto();
-    }
-    if (event.key === "ArrowRight") {
-      lightboxIndex++;
-      showLightboxPhoto();
-    }
-  });
+  body.append(tags, title, location, price, meta, features, bottom);
+  article.append(photo, body);
+  return article;
+}
 
-  async function load() {
-    if (!window.supabase?.createClient) {
-      notice.textContent = "Supabase SDK 載入失敗，請確認網路連線。";
-      return;
-    }
-    if (!window.SUPABASE_URL || window.SUPABASE_URL.includes("請貼上")
-      || !window.SUPABASE_PUBLISHABLE_KEY || window.SUPABASE_PUBLISHABLE_KEY.includes("請貼上")) {
-      notice.textContent = "尚未設定 Supabase。請先編輯 supabase-config.js，填入 Project URL 和 Publishable key。";
-      return;
-    }
-    window.supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_PUBLISHABLE_KEY);
-    notice.textContent = "正在連線並讀取已公開房屋…";
-    const { data, error } = await window.supabaseClient
-      .from("properties").select("*").eq("status","published")
-      .order("published_at",{ascending:false,nullsFirst:false});
-    if (error) {
-      notice.textContent = `讀取房屋失敗：${error.message}`;
-      return;
-    }
-    allProperties = data || [];
-    if (allProperties.length) {
-      const ids = allProperties.map(p=>p.id);
-      const { data: photoRows, error: photoError } = await window.supabaseClient
-        .from("property_photos").select("id,property_id,storage_path,sort_order")
-        .in("property_id",ids).order("sort_order",{ascending:true});
-      if (photoError) notice.textContent = `房屋已載入，但照片資料讀取失敗：${photoError.message}`;
-      (photoRows || []).forEach(photo => {
-        (photosByProperty[photo.property_id] ||= []).push(photo);
-      });
-    }
-    const districts = [...new Set(allProperties.map(p=>p.district).filter(Boolean))].sort();
-    $("district").innerHTML = '<option value="">全部行政區</option>' + districts.map(d=>`<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
-    if (!notice.textContent.startsWith("房屋已載入")) notice.textContent = allProperties.length ? "" : "目前資料庫沒有 status = published 的房屋。";
-    render();
-  }
-  ["district","roomType","maxRent","keyword","sort"].forEach(id => $(id).addEventListener(id==="keyword"||id==="maxRent"?"input":"change",render));
-  $("reset").addEventListener("click",()=>{["district","roomType","maxRent","keyword"].forEach(id=>$(id).value="");$("sort").value="newest";render();});
-  load();
-})();
+function renderProperties() {
+  const filters = getFilters();
+  let results = DEMO_PROPERTIES.filter((property) => matchesProperty(property, filters));
+
+  if (filters.sort === "rent-asc") results.sort((a, b) => a.rent - b.rent);
+  if (filters.sort === "rent-desc") results.sort((a, b) => b.rent - a.rent);
+  if (filters.sort === "newest") results.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+  const grid = $("#propertyGrid");
+  grid.replaceChildren(...results.map(createPropertyCard));
+  $("#resultCount").textContent = `共 ${results.length} 筆符合條件的物件（目前為測試資料）`;
+  $("#emptyState").hidden = results.length !== 0;
+  grid.hidden = results.length === 0;
+}
+
+function clearAllFilters() {
+  $("#keyword").value = "";
+  $("#district").value = "";
+  $("#minRent").value = "";
+  $("#maxRent").value = "";
+  $$('input[type="checkbox"]').forEach((input) => { input.checked = false; });
+  $("#sort").value = "newest";
+  renderProperties();
+}
+
+$("#searchButton").addEventListener("click", renderProperties);
+$("#applyFilters").addEventListener("click", renderProperties);
+$("#sort").addEventListener("change", renderProperties);
+$("#district").addEventListener("change", renderProperties);
+$("#resetButton").addEventListener("click", clearAllFilters);
+$("#clearFilters").addEventListener("click", clearAllFilters);
+$("#emptyReset").addEventListener("click", clearAllFilters);
+$("#keyword").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") renderProperties();
+});
+$$('input[name="kind"], input[name="pet"], input[name="feature"]').forEach((input) => {
+  input.addEventListener("change", renderProperties);
+});
+$("#minRent").addEventListener("change", renderProperties);
+$("#maxRent").addEventListener("change", renderProperties);
+
+$$(".quick-rents button").forEach((button) => {
+  button.addEventListener("click", () => {
+    $("#maxRent").value = button.dataset.max;
+    renderProperties();
+  });
+});
+
+renderProperties();
