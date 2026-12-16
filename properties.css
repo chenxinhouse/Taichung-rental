@@ -94,3 +94,52 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 .property-card[role="link"]:focus-visible{outline:3px solid #d9a83f;outline-offset:3px}
 .empty-message{grid-column:1/-1;padding:24px;border-radius:12px;background:var(--paper);color:var(--muted);text-align:center}
 @media(max-width:650px){.property-card-photo{height:220px}}
+/* 蜂築品牌背景與手機頁首微調 */
+html,
+body {
+  background-color: #FDF7E7 !important;
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    background: #FDF7E7 !important;
+  }
+
+  .header-inner {
+    min-height: 76px;
+    width: 94%;
+    gap: 6px;
+  }
+
+  .brand {
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .brand-copy {
+    min-width: 0;
+  }
+
+  .brand-tagline {
+    white-space: nowrap;
+  }
+
+  .top-nav {
+    display: flex;
+    flex-shrink: 0;
+    gap: 5px;
+  }
+
+  .top-nav a {
+    display: none;
+  }
+
+  .top-nav .active,
+  .top-nav .line-link {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+}
