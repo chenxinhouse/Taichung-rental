@@ -272,8 +272,11 @@ function createPropertyCard(property, photos) {
   ask.target = "_blank";
   ask.rel = "noopener";
   ask.textContent = "LINE 詢問 →";
-
-  bottom.append(note, ask);
+  const detail = document.createElement("a");
+detail.className = "detail-link";
+detail.href = `property.html?id=${encodeURIComponent(property.id)}`;
+detail.textContent = "查看物件詳情 →";
+  bottom.append(note, ask, detail);
   body.append(tags, title, location, price, meta, features, bottom);
   article.append(photoBox, body);
 
