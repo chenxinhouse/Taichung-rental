@@ -79,169 +79,18 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid 
 @media(max-width:650px){.header-inner{min-height:66px}.brand{font-size:18px}.top-nav{gap:10px;font-size:12px}.top-nav a:not(.line-link):not(.active){display:none}.line-link{padding:8px 11px}.page-heading{padding:30px 0 20px;align-items:start}.back-home{display:none}.search-panel{display:grid;grid-template-columns:1fr 1fr}.keyword-label{grid-column:1/-1}.search-panel .primary-button{width:100%}.results-layout{grid-template-columns:1fr}.filters{position:static}.filter-group{padding:13px 0}.choice-list{grid-template-columns:repeat(2,minmax(0,1fr))}.property-grid{grid-template-columns:1fr}.property-photo{height:220px}.result-toolbar{align-items:end}.result-toolbar h2{font-size:20px}.site-footer{flex-wrap:wrap;text-align:center}}
 
 
-/* ===== BEE LIVING 全站統一品牌樣式 ===== */
-:root{
-  --honey:#F5C66D;
-  --cream:#FDF7E7;
-  --olive:#787966;
-  --pale:#FBEAC7;
-  --ink:#403d32;
-  --muted:#898775;
-  --paper:#fffdf8;
-  --line:#eadfc9;
-  --brown:#787966;
-  --tan:#b48a43;
-  --sand:#FBEAC7;
-}
-*{box-sizing:border-box}
-body{background:var(--cream);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif}
-.site-header{background:rgba(255,253,248,.97);border-bottom:1px solid var(--line);box-shadow:0 3px 14px rgba(120,121,102,.07)}
-.header-inner{width:min(1240px,92%);min-height:106px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:22px}
-.brand{display:flex!important;align-items:center;gap:12px;color:var(--olive)!important;font-size:inherit!important;font-weight:inherit!important;letter-spacing:normal!important}
-.brand-logo{width:76px;height:82px;object-fit:contain;display:block}
-.brand-copy{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:10px}
-.brand-name{grid-row:1/3;writing-mode:vertical-rl;font-size:30px;font-weight:850;letter-spacing:.1em;line-height:1.1}
-.brand-tagline{font-size:21px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
-.brand-en{font-size:12px;font-weight:750;letter-spacing:.28em;white-space:nowrap}
-.top-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top-nav a{color:var(--olive);padding:9px 14px;border-radius:999px;font-weight:700}
-.top-nav a:hover,.top-nav a.active{background:var(--pale);color:#66512d}
-.top-nav .line-link{background:#5b9148;color:#fff;padding:10px 18px}
-.mobile-menu,.mobile-nav{display:none}
-body{background:var(--cream)}
-.page-wrap{width:min(1200px,92%);margin:0 auto}
-.page-heading{padding:38px 0 24px}
-.eyebrow{color:var(--olive)!important}
-h1,h2,h3{color:var(--olive)}
-.intro,.back-home{color:var(--olive)}
-.search-panel,.filters,.property-card,.empty-state{background:var(--paper)!important;border-color:var(--line)!important;box-shadow:0 6px 20px rgba(120,121,102,.08)}
-.search-panel{background:var(--pale)!important}
-input,select{border:1px solid var(--line)!important;background:#fffdf8!important;color:var(--ink)!important;border-radius:10px!important}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid rgba(245,198,109,.65)!important;outline-offset:2px}
-.primary-button{background:var(--honey)!important;color:#40351d!important;border:0!important;border-radius:999px!important}
-.reset-button{background:#fffdf8!important;color:var(--olive)!important;border:1px solid var(--line)!important;border-radius:999px!important}
-.text-button,.back-home,.ask-link{color:var(--olive)!important}
-.filter-heading{border-color:var(--line)!important}
-.filter-group{border-color:var(--line)!important}
-.choice-list label{color:var(--olive)!important}
-.choice-list input{accent-color:var(--honey)!important}
-.quick-rents button{background:var(--pale)!important;color:var(--olive)!important;border-color:var(--line)!important}
-.property-card{border-radius:16px!important;overflow:hidden}
-.tag,.property-tags span{background:var(--pale)!important;color:var(--olive)!important;border-radius:999px}
-.price{color:#a87319!important}
-.property-photo{background:linear-gradient(135deg,#f5e7ca,#ead7ae)!important}
-.photo-label{background:var(--honey)!important;color:#40351d!important}
-.demo-notice{background:var(--pale)!important;color:var(--olive)!important;border:1px solid var(--line)!important;border-radius:12px}
-.site-footer{background:transparent!important;color:var(--olive)!important;border-top:1px solid var(--line)!important}
-.mobile-menu{border:0;background:transparent;color:var(--olive);font-size:25px}
-@media(max-width:760px){
- .header-inner{min-height:78px;width:94%;gap:8px}
- .brand{gap:6px!important}
- .brand-logo{width:48px;height:58px}
- .brand-copy{column-gap:8px}
- .brand-name{font-size:21px}
- .brand-tagline{font-size:13px;letter-spacing:.03em}
- .brand-en{font-size:9px;letter-spacing:.16em}
- .top-nav{display:none}
- .mobile-menu{display:block}
- .mobile-nav{position:absolute;top:100%;right:3%;z-index:1000;width:180px;padding:8px;background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
- .mobile-nav.is-open{display:grid;gap:3px}
- .mobile-nav a{padding:10px;border-radius:8px;color:var(--olive);font-weight:700}
- .page-heading{padding:25px 0 18px;align-items:flex-start}
- .page-heading h1{font-size:27px}
- .search-panel{flex-wrap:wrap;align-items:stretch}
- .keyword-label{flex-basis:100%}
- .results-layout{grid-template-columns:1fr!important}
- .filters{position:static!important}
-}
-/* ===== 蜂築品牌頁首修正版 ===== */
-
-.brand {
-  display: flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-}
-
-.brand-logo {
-  width: 82px !important;
-  height: 86px !important;
-  object-fit: contain !important;
-  flex-shrink: 0 !important;
-}
-
-.brand-copy {
-  display: grid !important;
-  grid-template-columns: 36px auto !important;
-  grid-template-rows: auto auto !important;
-  align-items: center !important;
-  column-gap: 12px !important;
-  row-gap: 5px !important;
-}
-
-.brand-name {
-  grid-column: 1 !important;
-  grid-row: 1 / 3 !important;
-  writing-mode: vertical-rl !important;
-  font-size: 27px !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.12em !important;
-  line-height: 1.2 !important;
-  white-space: nowrap !important;
-}
-
-.brand-tagline {
-  grid-column: 2 !important;
-  grid-row: 1 !important;
-  font-size: 21px !important;
-  font-weight: 850 !important;
-  letter-spacing: 0.08em !important;
-  white-space: nowrap !important;
-}
-
-.brand-en {
-  grid-column: 2 !important;
-  grid-row: 2 !important;
-  font-size: 14px !important;
-  font-weight: 750 !important;
-  letter-spacing: 0.2em !important;
-  white-space: nowrap !important;
-}
-
-@media (max-width: 760px) {
-  .header-inner {
-    min-height: 100px !important;
-    width: 94% !important;
-  }
-
-  .brand {
-    gap: 9px !important;
-  }
-
-  .brand-logo {
-    width: 64px !important;
-    height: 72px !important;
-  }
-
-  .brand-copy {
-    display: grid !important;
-    grid-template-columns: 30px auto !important;
-    grid-template-rows: auto auto !important;
-    column-gap: 9px !important;
-    row-gap: 4px !important;
-  }
-
-  .brand-name {
-    font-size: 25px !important;
-    letter-spacing: 0.08em !important;
-  }
-
-  .brand-tagline {
-    font-size: 18px !important;
-    letter-spacing: 0.04em !important;
-  }
-
-  .brand-en {
-    font-size: 12px !important;
-    letter-spacing: 0.18em !important;
-  }
-}
+/* 正式房源卡片照片：與 properties.js 的 class 名稱一致 */
+.property-card-photo{height:220px;position:relative;overflow:hidden;background:#eee6d8;display:grid;place-items:center}
+.property-card-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-count{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:99px;background:#fffdf0eF;color:#514b3d;font-size:12px;font-weight:700}
+.photo-placeholder{display:grid;place-items:center;width:100%;height:100%;color:#807966;font-size:13px}
+.property-card-body{padding:15px}
+.property-district{margin:0 0 5px;color:var(--muted);font-size:12px}
+.property-title{font-size:17px;line-height:1.45;margin:6px 0;color:var(--ink)}
+.property-rent{margin:5px 0 10px;color:#9a6843;font-size:22px;font-weight:800}
+.property-features{display:flex;flex-wrap:wrap;gap:6px}
+.feature-tag{display:inline-block;padding:4px 9px;border-radius:99px;background:#f1e6d9;color:#896747;font-size:11px}
+.property-card[role="link"]{cursor:pointer}
+.property-card[role="link"]:focus-visible{outline:3px solid #d9a83f;outline-offset:3px}
+.empty-message{grid-column:1/-1;padding:24px;border-radius:12px;background:var(--paper);color:var(--muted);text-align:center}
+@media(max-width:650px){.property-card-photo{height:220px}}
