@@ -31,3 +31,42 @@
     min-width: 0;
   }
 }
+/* 蜂築｜物件詳細頁照片顯示 */
+#coverPhoto {
+  display: block;
+  width: 100%;
+  height: min(62vh, 620px);
+  max-height: 620px;
+  object-fit: contain;
+  object-position: center;
+  background: #FDF7E7;
+  margin: 0 auto;
+}
+
+/* 縮圖保持一致 */
+#photoThumbs img {
+  width: 100%;
+  height: 88px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 放大照片時完整呈現 */
+#lightboxImage {
+  max-width: 92vw;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 650px) {
+  #coverPhoto {
+    height: 58vh;
+    max-height: 520px;
+  }
+
+  #photoThumbs img {
+    height: 68px;
+  }
+}
