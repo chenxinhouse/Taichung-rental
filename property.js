@@ -194,8 +194,7 @@
     $('copyText').textContent = inquiryMessage;
     $('copyText').style.whiteSpace = 'pre-line';
 
-    $('lineButton').href =
-      `https://line.me/R/msg/text/?${encodeURIComponent(inquiryMessage)}`;
+   $('lineButton').href = 'https://lin.ee/sCyNDLo';
 
     // 只保留複製詢問內容。
     $('copyInquiry').onclick = () =>
