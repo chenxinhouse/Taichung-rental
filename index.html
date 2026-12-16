@@ -25,7 +25,24 @@
     section{padding:12px 0 48px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.section-head h2{font-size:28px;margin:0;color:var(--olive);font-weight:850}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{background:var(--paper);border:1px solid #eee5d5;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-width:0}.photo{height:220px;background:linear-gradient(135deg,#f4e4c5,#e8d3a9);display:grid;place-items:center;color:var(--olive);font-size:14px;overflow:hidden}.photo-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.photo-track::-webkit-scrollbar{display:none}.photo img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}.card-body{padding:17px}.tag{display:inline-block;background:var(--pale);color:#806b42;border-radius:99px;padding:4px 11px;font-size:11px}.card h3{font-size:18px;margin:9px 0 3px}.price{font-size:22px;font-weight:850;color:#b08031}.meta,.property-highlights{font-size:13px;color:var(--muted);margin-top:7px}.notice{padding:14px 16px;border-radius:12px;background:var(--pale);color:var(--olive);font-size:13px;margin:20px 0 0}.about{background:var(--pale);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}.about h2{color:var(--olive);font-size:26px;margin:0 0 8px}.about p{color:#796f5a;margin:0}.footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
     .mobile-theme-choices{display:none}
     /* Photo lightbox */
-    .home-photo-lightbox{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:20px}.home-photo-lightbox.is-open{display:flex}.home-photo-lightbox img{max-width:88%;max-height:88vh;object-fit:contain}.home-photo-lightbox button{position:absolute;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:50%;width:44px;height:44px;font-size:28px;cursor:pointer}#closeHomePhoto{top:20px;right:24px}#prevHomePhoto{left:20px;top:50%;transform:translateY(-50%)}#nextHomePhoto{right:20px;top:50%;transform:translateY(-50%)}#homePhotoCount{position:absolute;bottom:22px;color:#fff;font-size:15px}
+    
+  .property-detail{display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.62);overflow-y:auto;padding:22px}
+  .property-detail.is-open{display:block}
+  .property-detail-panel{position:relative;width:min(760px,100%);margin:20px auto;background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 18px 60px #0004}
+  .property-detail-close{position:sticky;top:10px;float:right;margin:10px 10px -52px 0;z-index:2;border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#333;font-size:27px;cursor:pointer;box-shadow:0 2px 12px #0002}
+  .property-detail-photos{display:flex;gap:8px;overflow-x:auto;padding:12px}
+  .property-detail-photos button{flex:0 0 180px;height:130px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--pale);cursor:pointer}
+  .property-detail-photos img{width:100%;height:100%;object-fit:cover}
+  .property-detail-content{padding:8px 22px 24px}
+  .property-detail-content h2{margin:4px 0 8px;font-size:25px;color:var(--olive)}
+  .property-detail-price{font-size:26px;font-weight:850;color:#a87920;margin:8px 0 16px}
+  .property-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+  .property-detail-item{background:var(--cream);border-radius:10px;padding:10px 12px}
+  .property-detail-item small{display:block;color:var(--muted)}
+  .property-detail-description{white-space:pre-wrap;line-height:1.8}
+  .card{cursor:pointer}.favorite{z-index:3}
+  @media(max-width:600px){.property-detail{padding:8px}.property-detail-panel{margin:8px auto}.property-detail-content{padding:8px 16px 20px}.property-detail-photos button{flex-basis:145px;height:110px}.property-detail-grid{grid-template-columns:1fr}}
+.home-photo-lightbox{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:20px}.home-photo-lightbox.is-open{display:flex}.home-photo-lightbox img{max-width:88%;max-height:88vh;object-fit:contain}.home-photo-lightbox button{position:absolute;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:50%;width:44px;height:44px;font-size:28px;cursor:pointer}#closeHomePhoto{top:20px;right:24px}#prevHomePhoto{left:20px;top:50%;transform:translateY(-50%)}#nextHomePhoto{right:20px;top:50%;transform:translateY(-50%)}#homePhotoCount{position:absolute;bottom:22px;color:#fff;font-size:15px}
     /* Dark mode */
     body.dark-mode{--cream:#35372e;--paper:#414338;--pale:#555545;--olive:#e7d9b5;--ink:#f7f0df;--muted:#c9bea2;--line:#66634e;background:var(--cream);color:var(--ink)}body.dark-mode .site-header,body.dark-mode .card,body.dark-mode .mobile-nav{background:var(--paper)}body.dark-mode .search{background:#555545;border-color:var(--line)}body.dark-mode .filter-options{background:#484a3d}body.dark-mode .search-field select{background:#555648;color:var(--ink);border-color:var(--line)}body.dark-mode .about{background:#555545}body.dark-mode .about p{color:var(--muted)}body.dark-mode .hero{background-color:#35372e;background-blend-mode:soft-light}
     @media(max-width:980px){.site-header{gap:12px}.brand-logo{width:72px;height:72px}.brand-name{font-size:24px}.brand-tagline{font-size:16px}.brand-en{font-size:11px}.desktop-nav{gap:9px;font-size:13px}.line-button{padding:10px 13px;font-size:13px}.search{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-options{grid-column:1/-1}.search>.btn{grid-column:1/-1;grid-row:auto}}
@@ -230,6 +247,15 @@
   <footer class="footer">© 蜂築 BEE LIVING｜台中好屋出租. All rights reserved.</footer>
 </div>
 
+
+<div class="property-detail" id="propertyDetail" role="dialog" aria-modal="true" aria-label="房屋詳細資料">
+  <div class="property-detail-panel">
+    <button type="button" class="property-detail-close" id="closePropertyDetail" aria-label="關閉">×</button>
+    <div class="property-detail-photos" id="propertyDetailPhotos"></div>
+    <div class="property-detail-content" id="propertyDetailContent"></div>
+  </div>
+</div>
+
 <div class="home-photo-lightbox" id="homePhotoLightbox" aria-label="房屋照片瀏覽">
   <button type="button" id="closeHomePhoto" aria-label="關閉">×</button><button type="button" id="prevHomePhoto" aria-label="上一張">‹</button><img id="homePhotoLarge" src="" alt="放大的房屋照片"><button type="button" id="nextHomePhoto" aria-label="下一張">›</button><div id="homePhotoCount">1 / 1</div>
 </div>
@@ -267,6 +293,72 @@
   const largePhoto = $('#homePhotoLarge');
   const photoCount = $('#homePhotoCount');
   let activePhotos = [], activePhotoIndex = 0, touchStartX = 0, allCards = [];
+  const detailModal = $('#propertyDetail');
+  const detailPhotos = $('#propertyDetailPhotos');
+  const detailContent = $('#propertyDetailContent');
+
+  function openPropertyDetail(house, photos) {
+    detailPhotos.innerHTML = '';
+    detailContent.innerHTML = '';
+
+    photos.forEach((url, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = house.title || '房屋照片';
+      img.loading = 'lazy';
+      button.appendChild(img);
+      button.addEventListener('click', () => openGallery(photos, index));
+      detailPhotos.appendChild(button);
+    });
+    if (!photos.length) detailPhotos.textContent = '目前沒有房屋照片';
+
+    const heading = document.createElement('h2');
+    heading.textContent = house.title || house.room_type || '房屋詳細資料';
+    const location = document.createElement('div');
+    location.textContent = `台中市${house.district || ''}${house.address ? '・' + house.address : ''}`;
+    const price = document.createElement('div');
+    price.className = 'property-detail-price';
+    price.textContent = `$${Number(house.rent || 0).toLocaleString()} / 月`;
+
+    const grid = document.createElement('div');
+    grid.className = 'property-detail-grid';
+    const fields = [
+      ['房型', house.room_type], ['坪數', house.ping ? `${house.ping} 坪` : '未提供'],
+      ['樓層', house.floor], ['地址', house.address],
+      ['租屋條件', [...(Array.isArray(house.pet_options) ? house.pet_options : []),
+        ...(Array.isArray(house.features) ? house.features : [])].join('、')]
+    ];
+    fields.forEach(([label, value]) => {
+      if (!value) return;
+      const item = document.createElement('div');
+      item.className = 'property-detail-item';
+      const small = document.createElement('small');
+      small.textContent = label;
+      const valueNode = document.createElement('div');
+      valueNode.textContent = value;
+      item.append(small, valueNode);
+      grid.appendChild(item);
+    });
+
+    const description = document.createElement('p');
+    description.className = 'property-detail-description';
+    description.textContent = house.description || '目前尚未提供更多物件說明。';
+    detailContent.append(heading, location, price, grid, description);
+    detailModal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closePropertyDetail() {
+    detailModal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+  $('#closePropertyDetail')?.addEventListener('click', closePropertyDetail);
+  detailModal?.addEventListener('click', e => {
+    if (e.target === detailModal) closePropertyDetail();
+  });
+
 
   function showPhoto(index) {
     if (!activePhotos.length) return;
@@ -291,6 +383,7 @@
     if (Math.abs(delta) > 45) showPhoto(activePhotoIndex + (delta < 0 ? 1 : -1));
   }, {passive:true});
   document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && detailModal?.classList.contains('is-open')) { closePropertyDetail(); return; }
     if (!lightbox?.classList.contains('is-open')) return;
     if (e.key === 'Escape') closeGallery();
     if (e.key === 'ArrowLeft') showPhoto(activePhotoIndex - 1);
@@ -336,7 +429,7 @@
       photos.forEach((url, index) => {
         const img = document.createElement('img'); img.src = url;
         img.alt = house.title || '房屋照片'; img.loading = 'lazy';
-        img.addEventListener('click', () => openGallery(photos, index)); track.appendChild(img);
+        img.addEventListener('click', e => { e.stopPropagation(); openPropertyDetail(house, photos); }); track.appendChild(img);
       });
       photoBox.appendChild(track);
       if (photos.length > 1) {
@@ -356,7 +449,8 @@
     const badge = document.createElement('span'); badge.className = 'photo-tag'; badge.textContent = badgeText; photoBox.appendChild(badge);
     const favorite = document.createElement('button'); favorite.type='button'; favorite.className='favorite';
     favorite.setAttribute('aria-label','收藏房源'); favorite.innerHTML='♡';
-    favorite.addEventListener('click', () => { favorite.classList.toggle('is-favorite'); favorite.innerHTML = favorite.classList.contains('is-favorite') ? '♥' : '♡'; });
+    favorite.addEventListener('click', e => { e.stopPropagation(); favorite.classList.toggle('is-favorite'); favorite.innerHTML = favorite.classList.contains('is-favorite') ? '♥' : '♡'; });
+    card.addEventListener('click', () => openPropertyDetail(house, photos));
     photoBox.appendChild(favorite);
 
     const body = document.createElement('div'); body.className='card-body';
