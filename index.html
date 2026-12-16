@@ -216,6 +216,47 @@ body.dark-mode .hero{filter:saturate(.82) brightness(.82)}
   .footer{font-size:11px;padding:20px 0 28px}
 }
 
+
+/* ===== 蜂築首頁字級與品牌識別放大微調（不改變既有區塊順序） ===== */
+@media (min-width:1051px) {
+  .site-header { min-height:118px; }
+  .brand-logo { width:92px; height:94px; }
+  .brand-name { font-size:33px; }
+  .brand-tagline { font-size:23px; }
+  .brand-en { font-size:14px; }
+  .search-field { font-size:18px; }
+  .search-field select { font-size:18px; }
+  .filter-options summary { font-size:17px; }
+  .filter-options p { font-size:15px; }
+  .filter-options label { font-size:15px; }
+  .search>.btn { font-size:18px; min-height:52px; }
+}
+@media (min-width:701px) and (max-width:1050px) {
+  .site-header { min-height:112px; }
+  .brand-logo { width:78px; height:82px; }
+  .brand-name { font-size:28px; }
+  .brand-tagline { font-size:19px; }
+  .brand-en { font-size:12px; }
+  .search-field { font-size:16px; }
+  .search-field select { font-size:16px; }
+  .filter-options summary { font-size:15px; }
+  .filter-options p,.filter-options label { font-size:14px; }
+  .search>.btn { font-size:17px; min-height:50px; }
+}
+@media (max-width:700px) {
+  .site-header { min-height:74px; height:74px; }
+  .brand-logo { width:47px; height:56px; }
+  .brand-name { font-size:19px; }
+  .brand-tagline { font-size:11.5px; }
+  .brand-en { font-size:8px; letter-spacing:1.6px; }
+  .search-field { font-size:13px; }
+  .search-field select { font-size:14px; height:37px; }
+  .filter-options summary { font-size:12px; }
+  .filter-options p { font-size:11px; }
+  .filter-options label { font-size:11px; }
+  .search>.btn { font-size:15px; min-height:42px; }
+}
+
 </style>
 </head>
 <body>
