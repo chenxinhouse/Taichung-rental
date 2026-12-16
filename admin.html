@@ -123,7 +123,11 @@ button:disabled{opacity:.45;cursor:not-allowed}
 
 <label>房屋描述</label>
 <textarea id="description" rows="4"></textarea>
-
+<label>房屋狀態 *</label>
+<select id="availabilityStatus" required>
+  <option value="出租中・可預約看屋">出租中・可預約看屋</option>
+  <option value="空屋・可預約看屋">空屋・可預約看屋</option>
+</select>
 <h2>房屋特色</h2>
 <div class="checks" id="featureChecks">
 <label><input type="checkbox" value="可寵">可寵</label>
@@ -346,6 +350,7 @@ async function editProperty(p){
   $('floor').value = p.floor || '';
   $('address').value = p.address || '';
   $('description').value = p.description || '';
+  $('availabilityStatus').value = p.availability_status || '出租中・可預約看屋';
   setFeatures(p.features || []);
 
   $('photos').value = '';
@@ -410,6 +415,7 @@ async function saveProperty(status){
     floor:$('floor').value.trim() || null,
     address:$('address').value.trim() || null,
     description:$('description').value.trim() || null,
+    availability_status:$('availabilityStatus').value,
     features,
     pet_options:features.filter(x =>
       ['可寵','可貓','可狗','禁寵','寵物可談'].includes(x)
