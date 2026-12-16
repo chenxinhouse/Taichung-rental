@@ -44,7 +44,7 @@ button{cursor:pointer}
 .header-actions{display:flex;align-items:center;gap:10px;flex:none}
 .line-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 17px;border-radius:28px;background:#5b9148;color:#fff;font-weight:750;white-space:nowrap}
 .line-icon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#159447;font-size:7px;font-weight:900}
-.theme-toggle{border:1px solid var(--line);border-radius:24px;background:#f9edcf;padding:6px 11px;cursor:pointer}
+
 .mobile-menu,.mobile-nav{display:none}
 
 /* Hero: original supplied 1366x768 honeycomb artwork, no re-drawing */
@@ -110,7 +110,7 @@ section{padding:12px 0 40px}
 .about h2{color:var(--olive);font-size:24px;margin:0 0 8px}
 .about p{color:#796f5a;margin:0}
 .footer{padding:25px 0 35px;text-align:center;color:var(--muted);font-size:13px}
-.mobile-theme-choices{display:none}
+
 
 /* Photo lightbox */
 .home-photo-lightbox{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:20px}
@@ -119,18 +119,6 @@ section{padding:12px 0 40px}
 .home-photo-lightbox button{position:absolute;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:50%;width:44px;height:44px;font-size:28px;cursor:pointer}
 #closeHomePhoto{top:20px;right:24px}#prevHomePhoto{left:20px;top:50%;transform:translateY(-50%)}#nextHomePhoto{right:20px;top:50%;transform:translateY(-50%)}
 #homePhotoCount{position:absolute;bottom:22px;color:#fff;font-size:15px}
-
-/* Dark mode keeps the same muted honey/olive palette */
-body.dark-mode{--cream:#35372e;--paper:#414338;--pale:#555545;--olive:#e7d9b5;--ink:#f7f0df;--muted:#c9bea2;--line:#66634e;background:#35372e;color:var(--ink)}
-body.dark-mode .site-header,body.dark-mode .card,body.dark-mode .mobile-nav{background:var(--paper)}
-body.dark-mode .search{background:#555545;border-color:var(--line)}
-body.dark-mode .filter-options{background:#484a3d;color:var(--ink)}
-body.dark-mode .search-field,body.dark-mode .section-head h2,body.dark-mode .section-head>a,body.dark-mode .location,body.dark-mode .card h3,body.dark-mode .property-highlights{color:var(--ink)}
-body.dark-mode .search-field select{background:#555648;color:var(--ink);border-color:var(--line)}
-body.dark-mode .about{background:#555545}
-body.dark-mode .about p{color:var(--muted)}
-body.dark-mode .photo-badge{color:#40351d}
-body.dark-mode .hero{filter:saturate(.82) brightness(.82)}
 
 /* Medium desktop / tablet */
 @media(max-width:1050px) and (min-width:701px){
@@ -208,11 +196,7 @@ body.dark-mode .hero{filter:saturate(.82) brightness(.82)}
   .about{grid-template-columns:1fr;padding:17px;border-radius:14px}
   .about h2{font-size:19px}
   .about p{font-size:12px}
-  .mobile-theme-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px auto 22px;width:92%}
-  .mobile-theme-choices button{min-height:64px;border:1px solid #eee4d2;border-radius:16px;background:#fff8e9;color:#787966;font-weight:750;font-size:12px}
-  .mobile-theme-choices button:last-child{background:#787966;color:#fff}
-  body.dark-mode .mobile-theme-choices button:first-child{background:#414338;color:#e7d9b5;border-color:#66634e}
-  body.dark-mode .mobile-theme-choices button:last-child{background:#787966;color:#fff}
+  body.dark-mode
   .footer{font-size:11px;padding:20px 0 28px}
 }
 
@@ -307,7 +291,6 @@ body.dark-mode .hero{filter:saturate(.82) brightness(.82)}
     </a>
     <nav class="desktop-nav" aria-label="主要導覽">
       <a href="#home">首頁</a><a href="properties.html">找房專區</a><a href="#about">關於我們</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深淺色">☀️　🌙</button>
     </nav>
     <div class="header-actions">
       <a class="line-button" href="https://lin.ee/p6nuWFY" target="_blank" rel="noopener"><span class="line-icon">LINE</span>LINE 詢問</a>
@@ -348,10 +331,6 @@ body.dark-mode .hero{filter:saturate(.82) brightness(.82)}
       <div class="section-head"><div><h2>精選房源</h2><p>Curated homes in Taichung</p></div><a href="properties.html">查看全部　›</a></div>
       <div class="cards" id="cards"><div class="notice" id="homeNotice">正在讀取已上架房屋資料…</div></div>
     </section>
-    <div class="mobile-theme-choices" aria-label="切換網站顏色模式">
-      <button type="button" id="themeLightMobile">☀️　淺色模式</button>
-      <button type="button" id="themeDarkMobile">🌙　深色模式<br><small>（同品牌色系・柔和明暗）</small></button>
-    </div>
 
 
     <section id="about"><div class="about"><div><h2>蜂築 BEE LIVING</h2><p>我們像城市裡的小蜜蜂，穿梭在每個街區，希望每一次的相遇，都能讓你離理想的生活更近一點。歡迎透過 LINE 詢問物件資訊與預約看屋。</p></div><a class="btn" href="https://lin.ee/p6nuWFY" target="_blank" rel="noopener">LINE 詢問　→</a></div></section>
@@ -380,20 +359,6 @@ body.dark-mode .hero{filter:saturate(.82) brightness(.82)}
   }));
 
   // 深淺色切換，保留使用者選擇
-  const themeButton = document.getElementById('themeToggle');
-  const lightMobile = document.getElementById('themeLightMobile');
-  const darkMobile = document.getElementById('themeDarkMobile');
-  function setTheme(mode) {
-    document.body.classList.toggle('dark-mode', mode === 'dark');
-    try { localStorage.setItem('bee-theme', mode); } catch(e) {}
-  }
-  try { if (localStorage.getItem('bee-theme') === 'dark') setTheme('dark'); } catch(e) {}
-  if (themeButton) themeButton.addEventListener('click', () => {
-    setTheme(document.body.classList.contains('dark-mode') ? 'light' : 'dark');
-  });
-  if (lightMobile) lightMobile.addEventListener('click', () => setTheme('light'));
-  if (darkMobile) darkMobile.addEventListener('click', () => setTheme('dark'));
-
   // Supabase 公開房屋資料
   const cards = document.getElementById('cards');
   const notice = document.getElementById('homeNotice');
