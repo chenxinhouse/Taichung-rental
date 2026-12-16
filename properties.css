@@ -158,3 +158,48 @@ body{background:#FDF7E7;color:#514F43}
   .property-photo,
   .property-card-photo { height: 220px; }
 }
+
+
+/* =========================================================
+   蜂築 BEE LIVING｜找房專區・房屋特色標籤定稿
+   對應 properties.js：.property-features > .feature-tag
+   僅調整物件卡片特色標籤，不影響首頁或搜尋篩選功能
+   ========================================================= */
+.property-features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.property-features .feature-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 11px;
+  margin: 0;
+  border: 1px solid #F0DDAF;
+  border-radius: 8px;
+  background: #FBEAC7;
+  color: #6F674F;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+  .property-features {
+    gap: 7px;
+    margin-top: 12px;
+  }
+
+  .property-features .feature-tag {
+    min-height: 29px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
