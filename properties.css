@@ -310,3 +310,88 @@ body{background:#FDF7E7;color:#514F43}
     font-size: 13px !important;
   }
 }
+
+/* ===== 蜂築 Logo 最終排列 ===== */
+
+.site-header .brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+/* 左側 Logo */
+.site-header .brand-logo {
+  width: 88px !important;
+  height: 96px !important;
+  object-fit: contain !important;
+  flex: none !important;
+}
+
+/* 品牌文字：左邊蜂築上下排列，右邊中英文上下排列 */
+.site-header .brand-copy {
+  display: grid !important;
+  grid-template-columns: auto auto !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 14px !important;
+  row-gap: 2px !important;
+}
+
+/* 蜂在上、築在下：正常橫向文字換行 */
+.site-header .brand-name {
+  grid-column: 1 !important;
+  grid-row: 1 / 3 !important;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: normal !important;
+  width: 36px !important;
+  font-size: 27px !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0 !important;
+  font-weight: 850 !important;
+  color: #787966 !important;
+}
+
+/* 台中好屋出租 */
+.site-header .brand-tagline {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  font-size: 19px !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.08em !important;
+  color: #787966 !important;
+  white-space: nowrap !important;
+}
+
+/* BEE LIVING */
+.site-header .brand-en {
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.18em !important;
+  color: #898775 !important;
+  white-space: nowrap !important;
+}
+
+/* 手機版 */
+@media (max-width: 650px) {
+  .site-header .brand-logo {
+    width: 68px !important;
+    height: 76px !important;
+  }
+
+  .site-header .brand-name {
+    width: 30px !important;
+    font-size: 25px !important;
+    line-height: 1.2 !important;
+  }
+
+  .site-header .brand-tagline {
+    font-size: 16px !important;
+  }
+
+  .site-header .brand-en {
+    font-size: 12px !important;
+  }
+}
