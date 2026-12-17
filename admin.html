@@ -182,7 +182,33 @@ let db = null;
 let user = null;
 let staffReady = false;
 let currentPhotos = [];
+let recoveryMode = false;
+let authListenerRegistered = false;
 
+function ensureClient(){
+  if(db) return true;
+
+  db = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_PUBLISHABLE_KEY
+  );
+
+  if(!authListenerRegistered){
+    db.auth.onAuthStateChange((event, session) => {
+      if(event === 'PASSWORD_RECOVERY'){
+        recoveryMode = true;
+        $('loginPanel').classList.add('hidden');
+        $('adminPanel').classList.add('hidden');
+        $('resetPanel').classList.remove('hidden');
+        $('resetMessage').textContent = '驗證成功，請設定新密碼。';
+      }
+    });
+
+    authListenerRegistered = true;
+  }
+
+  return true;
+}
 function msg(text){ $('notice').textContent = text; }
 
 function selectedFeatures(){
@@ -502,6 +528,30 @@ async function saveProperty(status){
 }
 
 async function start(){
+  if(!ensureClient()) return;
+
+  const {data,error} = await db.auth.getSession();
+
+  if(error){
+    alert('讀取登入狀態失敗：' + error.message);
+    return;
+  }
+
+  if(!data.session || recoveryMode) return;
+
+  user = data.session.user;
+
+  $('loginPanel').classList.add('hidden');
+  $('resetPanel').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
+
+  staffReady = await checkStaff();
+
+  if(staffReady){
+    msg('管理員登入成功。');
+    await loadProperties();
+  }
+}
   if(!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY){
     alert('Supabase 設定未載入，請確認設定檔。');
     return;
@@ -525,6 +575,71 @@ async function start(){
     await loadProperties();
   }
 }
+
+// 忘記密碼：寄送重設密碼信
+$('forgotPassword').onclick = async () => {
+  if (!ensureClient()) return;
+
+  const email = $('email').value.trim();
+
+  if (!email) {
+    alert('請先輸入電子郵件');
+    return;
+  }
+
+  const redirectTo =
+    window.location.origin + window.location.pathname;
+
+  const { error } = await db.auth.resetPasswordForEmail(
+    email,
+    { redirectTo }
+  );
+
+  if (error) {
+    alert('寄送失敗：' + error.message);
+    return;
+  }
+
+  alert('重設密碼信已寄出，請查看 Gmail。');
+};
+
+
+// 儲存新密碼
+$('saveNewPassword').onclick = async () => {
+  if (!ensureClient()) return;
+
+  const password = $('newPassword').value;
+  const confirmPassword = $('confirmPassword').value;
+
+  if (password.length < 6) {
+    alert('新密碼至少需要 6 個字元');
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    alert('兩次輸入的密碼不一致');
+    return;
+  }
+
+  const { error } = await db.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    alert('密碼更新失敗：' + error.message);
+    return;
+  }
+
+  await db.auth.signOut();
+
+  recoveryMode = false;
+
+  $('resetPanel').classList.add('hidden');
+  $('loginPanel').classList.remove('hidden');
+  $('password').value = '';
+
+  alert('密碼更新成功！請使用新密碼登入。');
+};
 
 $('login').onclick = async () => {
   if(!db){
