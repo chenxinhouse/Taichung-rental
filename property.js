@@ -142,27 +142,17 @@
     const availabilityStatus = allowedStatuses.includes(property.availability_status)
       ? property.availability_status
       : '出租中・可預約看屋';
-    $('availabilityStatus').textContent = availabilityStatus;
-    $('availabilityStatus').classList.toggle('vacant', availabilityStatus === '空屋・可預約看屋');
+    const statusElement = $('availabilityStatus');
+    if (statusElement) {
+      statusElement.textContent = availabilityStatus;
+      statusElement.classList.toggle('vacant', availabilityStatus === '空屋・可預約看屋');
+    }
 
-    // 合併寵物條件與其他特色，拆分欄位內多個項目並清除重複值。
-    const seenConditions = new Set();
-    const options = [
+    const options = [...new Set([
       ...(Array.isArray(property.pet_options) ? property.pet_options : []),
       ...(Array.isArray(property.features) ? property.features : [])
-    ].filter((value) => value != null)
-      .flatMap((value) => String(value).normalize('NFKC').split(/[、,，;；\n\r]/))
-      .map((value) => value
-        .replace(/[\u200B-\u200D\uFEFF]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim())
-      .filter((value) => {
-        if (!value) return false;
-        const key = value.replace(/[\s、,，;；]/g, '').toLocaleLowerCase('zh-TW');
-        if (seenConditions.has(key)) return false;
-        seenConditions.add(key);
-        return true;
-      });
+    ])];
+
     $('featureList').replaceChildren();
     (options.length ? options : ['尚未設定房屋特色']).forEach((feature) => {
       const tag = document.createElement('span');
