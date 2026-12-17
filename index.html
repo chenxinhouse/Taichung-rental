@@ -25,24 +25,7 @@
     section{padding:12px 0 48px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:20px}.section-head h2{font-size:28px;margin:0;color:var(--olive);font-weight:850}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{background:var(--paper);border:1px solid #eee5d5;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);min-width:0}.photo{height:220px;background:linear-gradient(135deg,#f4e4c5,#e8d3a9);display:grid;place-items:center;color:var(--olive);font-size:14px;overflow:hidden}.photo-track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.photo-track::-webkit-scrollbar{display:none}.photo img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}.card-body{padding:17px}.tag{display:inline-block;background:var(--pale);color:#806b42;border-radius:99px;padding:4px 11px;font-size:11px}.card h3{font-size:18px;margin:9px 0 3px}.price{font-size:22px;font-weight:850;color:#b08031}.meta,.property-highlights{font-size:13px;color:var(--muted);margin-top:7px}.notice{padding:14px 16px;border-radius:12px;background:var(--pale);color:var(--olive);font-size:13px;margin:20px 0 0}.about{background:var(--pale);border-radius:22px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}.about h2{color:var(--olive);font-size:26px;margin:0 0 8px}.about p{color:#796f5a;margin:0}.footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px}
     .mobile-theme-choices{display:none}
     /* Photo lightbox */
-    
-  .property-detail{display:none;position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.62);overflow-y:auto;padding:22px}
-  .property-detail.is-open{display:block}
-  .property-detail-panel{position:relative;width:min(760px,100%);margin:20px auto;background:var(--paper);color:var(--ink);border-radius:18px;overflow:hidden;box-shadow:0 18px 60px #0004}
-  .property-detail-close{position:sticky;top:10px;float:right;margin:10px 10px -52px 0;z-index:2;border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#333;font-size:27px;cursor:pointer;box-shadow:0 2px 12px #0002}
-  .property-detail-photos{display:flex;gap:8px;overflow-x:auto;padding:12px}
-  .property-detail-photos button{flex:0 0 180px;height:130px;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--pale);cursor:pointer}
-  .property-detail-photos img{width:100%;height:100%;object-fit:cover}
-  .property-detail-content{padding:8px 22px 24px}
-  .property-detail-content h2{margin:4px 0 8px;font-size:25px;color:var(--olive)}
-  .property-detail-price{font-size:26px;font-weight:850;color:#a87920;margin:8px 0 16px}
-  .property-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
-  .property-detail-item{background:var(--cream);border-radius:10px;padding:10px 12px}
-  .property-detail-item small{display:block;color:var(--muted)}
-  .property-detail-description{white-space:pre-wrap;line-height:1.8}
-  .card{cursor:pointer}.favorite{z-index:3}
-  @media(max-width:600px){.property-detail{padding:8px}.property-detail-panel{margin:8px auto}.property-detail-content{padding:8px 16px 20px}.property-detail-photos button{flex-basis:145px;height:110px}.property-detail-grid{grid-template-columns:1fr}}
-.home-photo-lightbox{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:20px}.home-photo-lightbox.is-open{display:flex}.home-photo-lightbox img{max-width:88%;max-height:88vh;object-fit:contain}.home-photo-lightbox button{position:absolute;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:50%;width:44px;height:44px;font-size:28px;cursor:pointer}#closeHomePhoto{top:20px;right:24px}#prevHomePhoto{left:20px;top:50%;transform:translateY(-50%)}#nextHomePhoto{right:20px;top:50%;transform:translateY(-50%)}#homePhotoCount{position:absolute;bottom:22px;color:#fff;font-size:15px}
+    .home-photo-lightbox{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:20px}.home-photo-lightbox.is-open{display:flex}.home-photo-lightbox img{max-width:88%;max-height:88vh;object-fit:contain}.home-photo-lightbox button{position:absolute;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:50%;width:44px;height:44px;font-size:28px;cursor:pointer}#closeHomePhoto{top:20px;right:24px}#prevHomePhoto{left:20px;top:50%;transform:translateY(-50%)}#nextHomePhoto{right:20px;top:50%;transform:translateY(-50%)}#homePhotoCount{position:absolute;bottom:22px;color:#fff;font-size:15px}
     /* Dark mode */
     body.dark-mode{--cream:#35372e;--paper:#414338;--pale:#555545;--olive:#e7d9b5;--ink:#f7f0df;--muted:#c9bea2;--line:#66634e;background:var(--cream);color:var(--ink)}body.dark-mode .site-header,body.dark-mode .card,body.dark-mode .mobile-nav{background:var(--paper)}body.dark-mode .search{background:#555545;border-color:var(--line)}body.dark-mode .filter-options{background:#484a3d}body.dark-mode .search-field select{background:#555648;color:var(--ink);border-color:var(--line)}body.dark-mode .about{background:#555545}body.dark-mode .about p{color:var(--muted)}body.dark-mode .hero{background-color:#35372e;background-blend-mode:soft-light}
     @media(max-width:980px){.site-header{gap:12px}.brand-logo{width:72px;height:72px}.brand-name{font-size:24px}.brand-tagline{font-size:16px}.brand-en{font-size:11px}.desktop-nav{gap:9px;font-size:13px}.line-button{padding:10px 13px;font-size:13px}.search{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-options{grid-column:1/-1}.search>.btn{grid-column:1/-1;grid-row:auto}}
@@ -179,6 +162,83 @@
       .hero-mobile-copy p{margin:0;white-space:nowrap;line-height:1.75}
     }
 
+  
+
+    /* 蜂築本次微調：僅調整手機首頁品牌尺寸、文案對齊與搜尋區位置 */
+    @media (max-width:700px) {
+      .site-header {
+        height:80px;
+        min-height:80px;
+        padding:6px 9px;
+      }
+      .brand { gap:6px; }
+      .brand-logo { width:50px; height:60px; }
+      .brand-copy { column-gap:6px; }
+      .brand-name { font-size:18px; letter-spacing:1.1px; }
+      .brand-tagline { font-size:11px; letter-spacing:.55px; }
+      .brand-en { font-size:9px; letter-spacing:1.65px; }
+      .line-button { padding:7px 9px; font-size:11px; gap:4px; }
+      .line-icon { width:18px; height:18px; font-size:6px; }
+      .mobile-menu { width:28px; font-size:22px; }
+
+      /* 四行文案保留原字體、字級及顏色，只改為靠右排列 */
+      .hero-mobile-copy {
+        width:100%;
+        padding:12px 8% 12px 0;
+        text-align:right;
+      }
+
+      /* 1cm 約為 37.8 CSS px；整個搜尋區塊一起上移 */
+      .search {
+        margin-top:calc(-1cm);
+        margin-bottom:calc(18px + 1cm);
+      }
+    }
+
+  
+
+    /* 蜂築首頁最新微調：放大品牌識別、靠右文案、搜尋區上移與完整行政區 */
+    @media (min-width:701px) {
+      .site-header { min-height:126px; }
+      .brand-logo { width:104px; height:104px; }
+      .brand-name { font-size:32px; }
+      .brand-tagline { font-size:22px; }
+      .brand-en { font-size:15px; }
+    }
+    @media (max-width:700px) {
+      .site-header { height:90px; min-height:90px; padding:6px 9px; }
+      .brand { gap:7px; }
+      .brand-logo { width:62px; height:70px; }
+      .brand-copy { column-gap:7px; }
+      .brand-name { font-size:21px; letter-spacing:1.1px; }
+      .brand-tagline { font-size:13px; letter-spacing:.55px; }
+      .brand-en { font-size:10px; letter-spacing:1.65px; }
+      .line-button { padding:7px 9px; font-size:11px; gap:4px; }
+      .line-icon { width:18px; height:18px; font-size:6px; }
+      .mobile-menu { width:28px; font-size:22px; }
+      .hero-mobile-copy { width:100%; padding:12px 8% 12px 0; text-align:right; }
+      /* 將搜尋區整體上移 1 公分，並補回下方間距，避免後續內容位移。 */
+      .search { margin-top:-1cm; margin-bottom:calc(18px + 1cm); }
+    }
+
+  
+
+    /* 蜂築首頁本次定稿微調：僅調整手機版尺寸與位置，不更動原字體、顏色及主視覺 */
+    @media (max-width:700px) {
+      .site-header { height:94px; min-height:94px; padding:6px 9px; }
+      .brand { gap:7px; }
+      .brand-logo { width:68px; height:78px; }
+      .brand-copy { column-gap:7px; }
+      .brand-name { font-size:22px; letter-spacing:1.1px; }
+      .brand-tagline { font-size:14px; letter-spacing:.55px; }
+      .brand-en { font-size:11px; letter-spacing:1.65px; }
+      .hero-mobile-copy {
+        width:100%; padding:12px 8% 12px 0; text-align:right;
+        transform:translateY(-1cm);
+      }
+      .search { margin-top:-1.5cm; margin-bottom:calc(18px + 1.5cm); }
+    }
+
   </style>
 </head>
 <body>
@@ -213,7 +273,7 @@
 
     <div class="search" aria-label="租屋搜尋">
       <label class="search-field">區域
-        <select id="district"><option value="">全部行政區</option><option>西屯區</option><option>南屯區</option><option>北屯區</option><option>北區</option><option>西區</option><option>南區</option><option>東區</option><option>中區</option><option>太平區</option><option>大里區</option><option>烏日區</option><option>潭子區</option><option>豐原區</option><option>其他區域</option></select>
+        <select id="district"><option value="">全部行政區</option><option value="中區">中區</option><option value="東區">東區</option><option value="南區">南區</option><option value="西區">西區</option><option value="北區">北區</option><option value="北屯區">北屯區</option><option value="西屯區">西屯區</option><option value="南屯區">南屯區</option><option value="太平區">太平區</option><option value="大里區">大里區</option><option value="霧峰區">霧峰區</option><option value="烏日區">烏日區</option><option value="豐原區">豐原區</option><option value="后里區">后里區</option><option value="石岡區">石岡區</option><option value="東勢區">東勢區</option><option value="和平區">和平區</option><option value="新社區">新社區</option><option value="潭子區">潭子區</option><option value="大雅區">大雅區</option><option value="神岡區">神岡區</option><option value="大肚區">大肚區</option><option value="沙鹿區">沙鹿區</option><option value="龍井區">龍井區</option><option value="梧棲區">梧棲區</option><option value="清水區">清水區</option><option value="大甲區">大甲區</option><option value="外埔區">外埔區</option><option value="大安區">大安區</option></select>
       </label>
       <label class="search-field">房型
         <select id="kind"><option value="">全部房型</option><option>套房</option><option>一房</option><option>兩房</option><option>三房</option><option>四房</option><option>整層住家</option></select>
@@ -245,15 +305,6 @@
     <section id="about"><div class="about"><div><h2>蜂築 BEE LIVING</h2><p>我們像城市裡的小蜜蜂，穿梭在每個街區，希望每一次的相遇，都能讓你離理想的生活更近一點。歡迎透過 LINE 詢問物件資訊與預約看屋。</p></div><a class="btn" href="https://lin.ee/p6nuWFY" target="_blank" rel="noopener">LINE 詢問　→</a></div></section>
   </main>
   <footer class="footer">© 蜂築 BEE LIVING｜台中好屋出租. All rights reserved.</footer>
-</div>
-
-
-<div class="property-detail" id="propertyDetail" role="dialog" aria-modal="true" aria-label="房屋詳細資料">
-  <div class="property-detail-panel">
-    <button type="button" class="property-detail-close" id="closePropertyDetail" aria-label="關閉">×</button>
-    <div class="property-detail-photos" id="propertyDetailPhotos"></div>
-    <div class="property-detail-content" id="propertyDetailContent"></div>
-  </div>
 </div>
 
 <div class="home-photo-lightbox" id="homePhotoLightbox" aria-label="房屋照片瀏覽">
@@ -293,72 +344,6 @@
   const largePhoto = $('#homePhotoLarge');
   const photoCount = $('#homePhotoCount');
   let activePhotos = [], activePhotoIndex = 0, touchStartX = 0, allCards = [];
-  const detailModal = $('#propertyDetail');
-  const detailPhotos = $('#propertyDetailPhotos');
-  const detailContent = $('#propertyDetailContent');
-
-  function openPropertyDetail(house, photos) {
-    detailPhotos.innerHTML = '';
-    detailContent.innerHTML = '';
-
-    photos.forEach((url, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      const img = document.createElement('img');
-      img.src = url;
-      img.alt = house.title || '房屋照片';
-      img.loading = 'lazy';
-      button.appendChild(img);
-      button.addEventListener('click', () => openGallery(photos, index));
-      detailPhotos.appendChild(button);
-    });
-    if (!photos.length) detailPhotos.textContent = '目前沒有房屋照片';
-
-    const heading = document.createElement('h2');
-    heading.textContent = house.title || house.room_type || '房屋詳細資料';
-    const location = document.createElement('div');
-    location.textContent = `台中市${house.district || ''}${house.address ? '・' + house.address : ''}`;
-    const price = document.createElement('div');
-    price.className = 'property-detail-price';
-    price.textContent = `$${Number(house.rent || 0).toLocaleString()} / 月`;
-
-    const grid = document.createElement('div');
-    grid.className = 'property-detail-grid';
-    const fields = [
-      ['房型', house.room_type], ['坪數', house.ping ? `${house.ping} 坪` : '未提供'],
-      ['樓層', house.floor], ['地址', house.address],
-      ['租屋條件', [...(Array.isArray(house.pet_options) ? house.pet_options : []),
-        ...(Array.isArray(house.features) ? house.features : [])].join('、')]
-    ];
-    fields.forEach(([label, value]) => {
-      if (!value) return;
-      const item = document.createElement('div');
-      item.className = 'property-detail-item';
-      const small = document.createElement('small');
-      small.textContent = label;
-      const valueNode = document.createElement('div');
-      valueNode.textContent = value;
-      item.append(small, valueNode);
-      grid.appendChild(item);
-    });
-
-    const description = document.createElement('p');
-    description.className = 'property-detail-description';
-    description.textContent = house.description || '目前尚未提供更多物件說明。';
-    detailContent.append(heading, location, price, grid, description);
-    detailModal.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closePropertyDetail() {
-    detailModal.classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
-  $('#closePropertyDetail')?.addEventListener('click', closePropertyDetail);
-  detailModal?.addEventListener('click', e => {
-    if (e.target === detailModal) closePropertyDetail();
-  });
-
 
   function showPhoto(index) {
     if (!activePhotos.length) return;
@@ -383,12 +368,27 @@
     if (Math.abs(delta) > 45) showPhoto(activePhotoIndex + (delta < 0 ? 1 : -1));
   }, {passive:true});
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && detailModal?.classList.contains('is-open')) { closePropertyDetail(); return; }
     if (!lightbox?.classList.contains('is-open')) return;
     if (e.key === 'Escape') closeGallery();
     if (e.key === 'ArrowLeft') showPhoto(activePhotoIndex - 1);
     if (e.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
   });
+
+  // 合併寵物條件與其他特色時，先去除前後空白及重複項目。
+  function uniqueConditions(values) {
+    const seen = new Set();
+    return values
+      .filter(value => value != null)
+      .flatMap(value => String(value).normalize('NFKC').split(/[、,，;；\n\r]/))
+      .map(value => value.replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim())
+      .filter(value => {
+        if (!value) return false;
+        const key = value.replace(/[\s、,，;；]/g, '').toLocaleLowerCase('zh-TW');
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+  }
 
   function normalizeKind(value='') {
     for (const kind of ['套房','一房','兩房','三房','四房','整層住家']) if (value.includes(kind)) return kind;
@@ -415,7 +415,7 @@
       .map(p => db.storage.from('property-photos').getPublicUrl(p.storage_path).data.publicUrl);
     const petOptions = Array.isArray(house.pet_options) ? house.pet_options : [];
     const features = Array.isArray(house.features) ? house.features : [];
-    const options = [...new Set([...petOptions, ...features])];
+    const options = uniqueConditions([...petOptions, ...features]);
     const card = document.createElement('article');
     card.className = 'card';
     card.dataset.district = house.district || '';
@@ -429,7 +429,7 @@
       photos.forEach((url, index) => {
         const img = document.createElement('img'); img.src = url;
         img.alt = house.title || '房屋照片'; img.loading = 'lazy';
-        img.addEventListener('click', e => { e.stopPropagation(); openPropertyDetail(house, photos); }); track.appendChild(img);
+        img.addEventListener('click', () => openGallery(photos, index)); track.appendChild(img);
       });
       photoBox.appendChild(track);
       if (photos.length > 1) {
@@ -449,8 +449,7 @@
     const badge = document.createElement('span'); badge.className = 'photo-tag'; badge.textContent = badgeText; photoBox.appendChild(badge);
     const favorite = document.createElement('button'); favorite.type='button'; favorite.className='favorite';
     favorite.setAttribute('aria-label','收藏房源'); favorite.innerHTML='♡';
-    favorite.addEventListener('click', e => { e.stopPropagation(); favorite.classList.toggle('is-favorite'); favorite.innerHTML = favorite.classList.contains('is-favorite') ? '♥' : '♡'; });
-    card.addEventListener('click', () => openPropertyDetail(house, photos));
+    favorite.addEventListener('click', () => { favorite.classList.toggle('is-favorite'); favorite.innerHTML = favorite.classList.contains('is-favorite') ? '♥' : '♡'; });
     photoBox.appendChild(favorite);
 
     const body = document.createElement('div'); body.className='card-body';
