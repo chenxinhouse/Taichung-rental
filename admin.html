@@ -552,30 +552,6 @@ async function start(){
     await loadProperties();
   }
 }
-  if(!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY){
-    alert('Supabase 設定未載入，請確認設定檔。');
-    return;
-  }
-
-  db = window.supabase.createClient(
-    window.SUPABASE_URL,
-    window.SUPABASE_PUBLISHABLE_KEY
-  );
-
-  const {data} = await db.auth.getSession();
-  if(!data.session)return;
-
-  user = data.session.user;
-  $('loginPanel').classList.add('hidden');
-  $('adminPanel').classList.remove('hidden');
-
-  staffReady = await checkStaff();
-  if(staffReady){
-    msg('管理員登入成功。');
-    await loadProperties();
-  }
-}
-
 // 忘記密碼：寄送重設密碼信
 $('forgotPassword').onclick = async () => {
   if (!ensureClient()) return;
