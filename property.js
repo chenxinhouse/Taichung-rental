@@ -171,10 +171,11 @@
       `房屋狀態：${availabilityStatus}`;
 
     $('copyText').textContent = inquiryMessage;
-    $('lineButton').href = `https://line.me/R/msg/text/?${encodeURIComponent(inquiryMessage)}`;
+   $('lineButton').href = 'https://lin.ee/YEqyPWv';
+$('lineButton').target = '_blank';
+$('lineButton').rel = 'noopener noreferrer';
     $('copyInquiry').onclick = () => copyText(inquiryMessage, '詢問內容已複製');
-    $('copyTitle').onclick = () => copyText(property.title || '房屋出租', '物件名稱已複製');
-    $('copyRent').onclick = () => copyText(`NT$ ${money(property.rent)} / 月`, '租金已複製');
+   
   }
 
   async function renderRelated(property) {
