@@ -170,7 +170,10 @@
       `租金：NT$ ${money(property.rent)}\n` +
       `房屋狀態：${availabilityStatus}`;
 
-    $('copyText').textContent = inquiryMessage;
+   const copyTextElement = $('copyText');
+if (copyTextElement) {
+  copyTextElement.textContent = inquiryMessage;
+}
    $('lineButton').href = 'https://lin.ee/YEqyPWv';
     $('copyInquiry').onclick = () => copyText(inquiryMessage, '詢問內容已複製');
    
