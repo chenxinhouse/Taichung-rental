@@ -95,8 +95,23 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <label>密碼</label>
 <input id="password" type="password">
 <button id="login">登入</button>
+<button type="button" id="forgotPassword" class="secondary">
+忘記密碼？寄送重設信
+</button>
 </section>
+<section id="resetPanel" class="panel hidden">
+<h1>設定新的管理後台密碼</h1>
 
+<label>新密碼</label>
+<input id="newPassword" type="password" minlength="6">
+
+<label>再次輸入新密碼</label>
+<input id="confirmPassword" type="password" minlength="6">
+
+<button type="button" id="saveNewPassword">儲存新密碼</button>
+
+<div id="resetMessage" class="notice"></div>
+</section>
 <section id="adminPanel" class="hidden">
 <div class="panel">
 <h1>房屋管理</h1>
