@@ -172,8 +172,6 @@
 
     $('copyText').textContent = inquiryMessage;
    $('lineButton').href = 'https://lin.ee/YEqyPWv';
-$('lineButton').target = '_blank';
-$('lineButton').rel = 'noopener noreferrer';
     $('copyInquiry').onclick = () => copyText(inquiryMessage, '詢問內容已複製');
    
   }
