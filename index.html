@@ -179,6 +179,30 @@
       .hero-mobile-copy p{margin:0;white-space:nowrap;line-height:1.75}
     }
 
+
+    /* 蜂築最終微調：只調整指定尺寸與位置，不更換原字體、配色或版型 */
+    .brand-logo{width:104px;height:104px}
+    .brand-name{font-size:32px}
+    .brand-tagline{font-size:23px}
+    .brand-en{font-size:15px}
+    .hero-mobile-copy{ text-align:right; transform:translateY(-37.8px); }
+    .search{ position:relative; top:-56.7px; margin-bottom:-56.7px; }
+    .card{cursor:pointer}
+    .card:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+    @media(max-width:980px){
+      .brand-logo{width:86px;height:86px}
+      .brand-name{font-size:27px}
+      .brand-tagline{font-size:19px}
+      .brand-en{font-size:12px}
+    }
+    @media(max-width:700px){
+      .brand-logo{width:50px;height:54px}
+      .brand-name{font-size:17px}
+      .brand-tagline{font-size:10px}
+      .brand-en{font-size:8px}
+      .hero-mobile-copy{ text-align:right; transform:translateY(-37.8px); padding-right:16px; }
+      .search{top:-56.7px;margin-bottom:-56.7px}
+    }
   </style>
 </head>
 <body>
@@ -213,7 +237,7 @@
 
     <div class="search" aria-label="租屋搜尋">
       <label class="search-field">區域
-        <select id="district"><option value="">全部行政區</option><option>西屯區</option><option>南屯區</option><option>北屯區</option><option>北區</option><option>西區</option><option>南區</option><option>東區</option><option>中區</option><option>太平區</option><option>大里區</option><option>烏日區</option><option>潭子區</option><option>豐原區</option><option>其他區域</option></select>
+        <select id="district"><option value="">全部行政區</option><option value="中區">中區</option><option value="東區">東區</option><option value="南區">南區</option><option value="西區">西區</option><option value="北區">北區</option><option value="北屯區">北屯區</option><option value="西屯區">西屯區</option><option value="南屯區">南屯區</option><option value="太平區">太平區</option><option value="大里區">大里區</option><option value="霧峰區">霧峰區</option><option value="烏日區">烏日區</option><option value="豐原區">豐原區</option><option value="后里區">后里區</option><option value="石岡區">石岡區</option><option value="東勢區">東勢區</option><option value="和平區">和平區</option><option value="新社區">新社區</option><option value="潭子區">潭子區</option><option value="大雅區">大雅區</option><option value="神岡區">神岡區</option><option value="大肚區">大肚區</option><option value="沙鹿區">沙鹿區</option><option value="龍井區">龍井區</option><option value="梧棲區">梧棲區</option><option value="清水區">清水區</option><option value="大甲區">大甲區</option><option value="外埔區">外埔區</option><option value="大安區">大安區</option></select>
       </label>
       <label class="search-field">房型
         <select id="kind"><option value="">全部房型</option><option>套房</option><option>一房</option><option>兩房</option><option>三房</option><option>四房</option><option>整層住家</option></select>
@@ -289,21 +313,6 @@
   $('#themeDarkMobile')?.addEventListener('click', () => setTheme(true));
 
   const cards = $('#cards');
-  // 使用事件委派，確保首頁房屋卡片的照片與文字區域都能開啟詳細資料。
-  cards?.addEventListener('click', event => {
-    if (event.target.closest('.favorite')) return;
-    const card = event.target.closest('.card');
-    if (!card || !cards.contains(card) || !card._house) return;
-    openPropertyDetail(card._house, card._photos || []);
-  }, true);
-  cards?.addEventListener('keydown', event => {
-    if (event.target.closest('.favorite')) return;
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    const card = event.target.closest('.card');
-    if (!card || !card._house) return;
-    event.preventDefault();
-    openPropertyDetail(card._house, card._photos || []);
-  });
   const lightbox = $('#homePhotoLightbox');
   const largePhoto = $('#homePhotoLarge');
   const photoCount = $('#homePhotoCount');
@@ -345,7 +354,7 @@
       ['租屋條件', [...new Set([
         ...(Array.isArray(house.pet_options) ? house.pet_options : []),
         ...(Array.isArray(house.features) ? house.features : [])
-      ])].join('、')]
+      ].map(value => String(value ?? '').trim()).filter(Boolean))].join('、')]
     ];
     fields.forEach(([label, value]) => {
       if (!value) return;
@@ -432,14 +441,23 @@
       .map(p => db.storage.from('property-photos').getPublicUrl(p.storage_path).data.publicUrl);
     const petOptions = Array.isArray(house.pet_options) ? house.pet_options : [];
     const features = Array.isArray(house.features) ? house.features : [];
-    const options = [...new Set([...petOptions, ...features])];
+    const options = [...new Set([...petOptions, ...features].map(value => String(value ?? '').trim()).filter(Boolean))];
     const card = document.createElement('article');
     card.className = 'card';
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', `查看房屋：${house.title || house.room_type || '房屋出租'}`);
-    card._house = house;
-    card._photos = photos;
+    card.addEventListener('click', event => {
+      if (event.target.closest('.favorite')) return;
+      openPropertyDetail(house, photos);
+    });
+    card.addEventListener('keydown', event => {
+      if (event.target.closest('.favorite')) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openPropertyDetail(house, photos);
+      }
+    });
     card.dataset.district = house.district || '';
     card.dataset.kind = normalizeKind(house.room_type || '');
     card.dataset.price = Number(house.rent || 0);
@@ -451,7 +469,7 @@
       photos.forEach((url, index) => {
         const img = document.createElement('img'); img.src = url;
         img.alt = house.title || '房屋照片'; img.loading = 'lazy';
-        track.appendChild(img);
+        img.addEventListener('click', e => { e.stopPropagation(); openPropertyDetail(house, photos); }); track.appendChild(img);
       });
       photoBox.appendChild(track);
       if (photos.length > 1) {
