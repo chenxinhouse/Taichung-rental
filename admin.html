@@ -22,6 +22,7 @@ button{border:0;border-radius:7px;padding:11px 16px;background:#315b4d;color:whi
 .checks label{display:flex;align-items:center;gap:8px}
 .checks input{width:auto}
 .property{padding:13px;border:1px solid #ddd;border-radius:9px;margin:12px 0}
+.property-delete{background:#c0392b;color:#fff}
 .small{font-size:13px;color:#68736d}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:12px;align-items:start}
 .photo-item{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:0;padding:9px;border:1px solid #ddd;border-radius:10px;background:#fff}
@@ -255,6 +256,7 @@ async function loadProperties(){
       <button data-status="${p.id}" data-next="${p.status === 'published' ? 'draft' : 'published'}">
       ${p.status === 'published' ? '下架' : '上架'}
       </button>
+      <button type="button" class="property-delete" data-delete="${p.id}">永久刪除</button>
     </div>
   `).join('') || '目前沒有房屋資料。';
 
@@ -263,6 +265,9 @@ async function loadProperties(){
   });
   document.querySelectorAll('[data-status]').forEach(b => {
     b.onclick = () => changeStatus(b.dataset.status,b.dataset.next);
+  });
+  document.querySelectorAll('[data-delete]').forEach(b => {
+    b.onclick = () => deleteProperty(b.dataset.delete, b);
   });
 }
 
@@ -429,6 +434,100 @@ async function changeStatus(id,status){
   if(error){msg('更新失敗：'+error.message);return;}
   msg(status === 'published' ? '房屋已上架。' : '房屋已下架。');
   await loadProperties();
+}
+
+// 永久刪除房屋：先清除 Storage 照片，再刪除房屋資料。
+// properties 與 property_photos 已設定 ON DELETE CASCADE。
+async function deleteProperty(id, button){
+  if(!staffReady){
+    alert('目前帳號沒有房屋管理權限，無法刪除。');
+    return;
+  }
+
+  const {data:property, error:propertyReadError} = await db
+    .from('properties')
+    .select('id, title')
+    .eq('id', id)
+    .maybeSingle();
+
+  if(propertyReadError){
+    alert('讀取房屋資料失敗：' + propertyReadError.message);
+    return;
+  }
+  if(!property){
+    alert('找不到這筆房屋資料，請重新整理列表。');
+    await loadProperties();
+    return;
+  }
+
+  if(!confirm(`確定要永久刪除「${property.title}」嗎？\n\n此操作會刪除房屋資料及所有關聯照片，無法復原。`)) return;
+
+  const confirmation = prompt(`為避免誤刪，請輸入房屋標題確認：\n${property.title}`);
+  if(confirmation !== property.title){
+    alert('確認文字不一致，已取消刪除。');
+    return;
+  }
+
+  button.disabled = true;
+  msg('正在刪除房屋照片，請勿關閉頁面…');
+
+  try{
+    const {data:photos, error:photosError} = await db
+      .from('property_photos')
+      .select('storage_path')
+      .eq('property_id', id);
+
+    if(photosError){
+      alert('讀取房屋照片清單失敗，房屋尚未刪除：' + photosError.message);
+      button.disabled = false;
+      return;
+    }
+
+    const paths = (photos || []).map(photo => photo.storage_path).filter(Boolean);
+    if(paths.length){
+      const {error:storageError} = await db.storage
+        .from('property-photos')
+        .remove(paths);
+
+      if(storageError){
+        alert('照片檔案刪除失敗，為避免留下不完整資料，房屋尚未刪除：' + storageError.message);
+        button.disabled = false;
+        return;
+      }
+    }
+
+    const {data:deletedProperty, error:deleteError} = await db
+      .from('properties')
+      .delete()
+      .eq('id', id)
+      .select('id')
+      .maybeSingle();
+
+    if(deleteError){
+      alert('照片檔案已清除，但房屋資料刪除失敗：' + deleteError.message + '\n請先不要重新上傳同一批照片，並聯絡管理者檢查。');
+      button.disabled = false;
+      return;
+    }
+    if(!deletedProperty){
+      alert('沒有刪除任何房屋資料。請重新整理列表並確認權限。');
+      button.disabled = false;
+      await loadProperties();
+      return;
+    }
+
+    if($('propertyId').value === id){
+      $('propertyForm').classList.add('hidden');
+      $('propertyForm').reset();
+      $('propertyId').value = '';
+      currentPhotos = [];
+    }
+
+    msg(`「${property.title}」已永久刪除，包含 ${paths.length} 張照片。`);
+    await loadProperties();
+  }catch(error){
+    alert('永久刪除時發生錯誤：' + (error?.message || error));
+    button.disabled = false;
+  }
 }
 
 function newProperty(){
