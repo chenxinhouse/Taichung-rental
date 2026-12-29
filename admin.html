@@ -117,7 +117,30 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <div class="panel">
 <h1>房屋管理</h1>
 <div id="notice" class="notice">確認登入狀態中…</div>
-<button id="newBtn">＋新增房屋</button>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:10px 0 18px;">
+  <button id="newBtn">＋新增房屋</button>
+
+  <label style="display:flex;align-items:center;gap:10px;margin:0;font-weight:bold;">
+    區域
+    <select id="propertyDistrictFilter" style="width:180px;padding:11px;border:1px solid #ddd;border-radius:7px;font-size:16px;">
+      <option value="">全部區域</option>
+      <option value="西屯區">西屯區</option>
+      <option value="南屯區">南屯區</option>
+      <option value="北屯區">北屯區</option>
+      <option value="北區">北區</option>
+      <option value="西區">西區</option>
+      <option value="南區">南區</option>
+      <option value="東區">東區</option>
+      <option value="中區">中區</option>
+      <option value="太平區">太平區</option>
+      <option value="大里區">大里區</option>
+      <option value="烏日區">烏日區</option>
+      <option value="潭子區">潭子區</option>
+      <option value="豐原區">豐原區</option>
+      <option value="其他區域">其他區域</option>
+    </select>
+  </label>
+</div>
 <div id="propertyList"></div>
 </div>
 
