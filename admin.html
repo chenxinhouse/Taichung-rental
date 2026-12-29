@@ -306,38 +306,7 @@ async function loadProperties(){
     b.onclick = () => deleteProperty(b.dataset.delete,b);
   });
 }
-  const {data,error} = await db.from('properties')
-    .select('*').order('created_at',{ascending:false});
-
-  if(error){msg('讀取房屋失敗：'+error.message);return;}
-
-  $('propertyList').innerHTML = (data || []).map(p => `
-    <div class="property">
-      <strong>${safe(p.title)}｜${Number(p.rent || 0).toLocaleString()} 元</strong>
-     <div class="small">📍 區域：${safe(p.district || '未填寫')}</div>
-<div class="small">狀態：${safe(p.status)}</div>
-      <button class="secondary" data-edit="${p.id}">編輯</button>
-      <button data-status="${p.id}" data-next="${p.status === 'published' ? 'draft' : 'published'}">
-      ${p.status === 'published' ? '下架' : '上架'}
-      </button>
-      <button type="button" class="property-delete" data-delete="${p.id}">永久刪除</button>
-    </div>
-  `).join('') || '目前沒有房屋資料。';
-
-  document.querySelectorAll('[data-edit]').forEach(b => {
-    b.onclick = () => editProperty(data.find(p => p.id === b.dataset.edit));
-  });
-  document.querySelectorAll('[data-status]').forEach(b => {
-    b.onclick = () => changeStatus(b.dataset.status,b.dataset.next);
-  });
-  document.querySelectorAll('[data-delete]').forEach(b => {
-    b.onclick = () => deleteProperty(b.dataset.delete, b);
-  });
-}
-
-
-
-function renderExistingPhotos(propertyId){
+  function renderExistingPhotos(propertyId){
   const container = $('existingPhotos');
   container.innerHTML = '';
 
