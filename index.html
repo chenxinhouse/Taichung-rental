@@ -416,10 +416,25 @@
     if (e.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
   });
 
-  function normalizeKind(value='') {
-    for (const kind of ['套房','一房','兩房','三房','四房','整層住家']) if (value.includes(kind)) return kind;
-    return value;
+  if (text.includes('套房')) return '套房';
+  if (text.includes('整層住家')) return '整層住家';
+
+  const numberMatch = text.match(/([1-4])\s*房/);
+  if (numberMatch) return `${numberMatch[1]}房`;
+
+  const chineseKinds = [
+    ['一房', '1房'],
+    ['兩房', '2房'],
+    ['三房', '3房'],
+    ['四房', '4房']
+  ];
+
+  for (const [chinese, number] of chineseKinds) {
+    if (text.includes(chinese)) return number;
   }
+
+  return text;
+}
   function applyFilters() {
     const district = $('#district').value, kind = $('#kind').value;
     const budget = Number($('#budget').value || 0);
