@@ -251,7 +251,8 @@ async function loadProperties(){
   $('propertyList').innerHTML = (data || []).map(p => `
     <div class="property">
       <strong>${safe(p.title)}｜${Number(p.rent || 0).toLocaleString()} 元</strong>
-      <div class="small">${safe(p.district)}・${safe(p.status)}</div>
+     <div class="small">📍 區域：${safe(p.district || '未填寫')}</div>
+<div class="small">狀態：${safe(p.status)}</div>
       <button class="secondary" data-edit="${p.id}">編輯</button>
       <button data-status="${p.id}" data-next="${p.status === 'published' ? 'draft' : 'published'}">
       ${p.status === 'published' ? '下架' : '上架'}
