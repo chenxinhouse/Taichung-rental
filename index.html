@@ -415,7 +415,8 @@
     if (e.key === 'ArrowLeft') showPhoto(activePhotoIndex - 1);
     if (e.key === 'ArrowRight') showPhoto(activePhotoIndex + 1);
   });
-
+function normalizeKind(value='') {
+  const text = String(value).trim();
   if (text.includes('套房')) return '套房';
   if (text.includes('整層住家')) return '整層住家';
 
