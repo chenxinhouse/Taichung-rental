@@ -479,14 +479,56 @@ function normalizeKind(value='') {
     card.dataset.price = Number(house.rent || 0);
     card.dataset.options = JSON.stringify(options);
 
-    const photoBox = document.createElement('div'); photoBox.className = 'photo';
-    if (photos.length) {
-      const track = document.createElement('div'); track.className = 'photo-track';
-      photos.forEach((url, index) => {
-        const img = document.createElement('img'); img.src = url;
-        img.alt = house.title || '房屋照片'; img.loading = 'lazy';
-        img.addEventListener('click', e => { e.stopPropagation(); openPropertyDetail(house, photos); }); track.appendChild(img);
-      });
+    const photoBox = document.createElement('div');
+photoBox.className = 'photo';
+
+if (photos.length) {
+  const track = document.createElement('div');
+  track.className = 'photo-track';
+
+  const images = [];
+
+  photos.forEach((url, index) => {
+    const img = document.createElement('img');
+
+    img.alt = house.title || '房屋照片';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    if (index === 0) {
+      img.src = url;
+    } else {
+      img.dataset.src = url;
+    }
+
+    img.addEventListener('click', e => {
+      e.stopPropagation();
+      openPropertyDetail(house, photos);
+    });
+
+    track.appendChild(img);
+    images.push(img);
+  });
+
+  function loadNearbyPhotos() {
+    const width = Math.max(1, track.clientWidth);
+    const current = Math.round(track.scrollLeft / width);
+
+    [current - 1, current, current + 1].forEach(index => {
+      const img = images[index];
+
+      if (img && img.dataset.src) {
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+    });
+  }
+
+  track.addEventListener('scroll', loadNearbyPhotos, {
+    passive: true
+  });
+
+  photoBox.appendChild(track);
       photoBox.appendChild(track);
       if (photos.length > 1) {
         const dots = document.createElement('div'); dots.className = 'photo-dots';
@@ -528,11 +570,29 @@ function normalizeKind(value='') {
       if (!window.supabase || !window.SUPABASE_URL || !window.SUPABASE_PUBLISHABLE_KEY)
         throw new Error('Supabase 設定未載入，請確認 supabase-config.js。');
       const db = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_PUBLISHABLE_KEY);
-      const [{data: properties,error},{data: photos,error: photoError}] = await Promise.all([
-        db.from('properties').select('*').eq('status','published').order('published_at',{ascending:false}),
-        db.from('property_photos').select('*').order('sort_order',{ascending:true})
-      ]);
-      if (error) throw error; if (photoError) throw photoError;
+     const { data: properties, error } = await db
+  .from('properties')
+  .select('*')
+  .eq('status', 'published')
+  .order('published_at', { ascending: false });
+
+if (error) throw error;
+
+const propertyIds = (properties || []).map(house => house.id);
+
+let photos = [];
+
+if (propertyIds.length > 0) {
+  const { data, error: photoError } = await db
+    .from('property_photos')
+    .select('property_id, storage_path, sort_order')
+    .in('property_id', propertyIds)
+    .order('sort_order', { ascending: true });
+
+  if (photoError) throw photoError;
+
+  photos = data || [];
+}
       cards.innerHTML='';
       if (!properties?.length) { cards.innerHTML='<div class="notice">目前沒有已上架的房屋。</div>'; return; }
       properties.forEach(house => cards.appendChild(makeCard(house,photos || [],db)));
